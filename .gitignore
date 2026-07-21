@@ -1,0 +1,14 @@
+# Dependencias y builds
+node_modules/
+dist/
+.next/
+
+# Variables de entorno (¡NUNCA subir claves!)
+.env
+.env.local
+.env.*.local
+
+# Temporales de sesión
+_scratch/
+*.log
+.DS_Store

@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Control Logístico K — Prototipo</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --yellow:#FFCB05; --yellow-d:#E6B400; --ink:#22262b; --sidebar:#23282e;
+  --sidebar-2:#2c323a; --bg:#eef1f4; --card:#fff; --muted:#6b7280; --line:#e6e8ec;
+  --good:#16a34a; --warn:#f59e0b; --bad:#dc2626; --blue:#2563eb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none!important}
+
+/* ---------- LOGIN ---------- */
+#login{position:fixed;inset:0;background:linear-gradient(135deg,#23282e,#3a4048);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50}
+#login .brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+#login h1{color:#fff;font-size:30px;font-weight:800;letter-spacing:.5px}
+#login p{color:#c7ccd2;margin-bottom:28px}
+.logo-badge{width:46px;height:46px;background:var(--yellow);border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-weight:900;color:#22262b;font-size:22px}
+.roles{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.role-card{width:230px;background:#fff;border-radius:12px;padding:22px;text-align:center;
+  border:3px solid transparent;transition:.15s;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.role-card:hover{transform:translateY(-4px);border-color:var(--yellow)}
+.role-card .ic{width:54px;height:54px;border-radius:50%;background:#fff5cc;margin:0 auto 12px;
+  display:flex;align-items:center;justify-content:center;font-size:26px}
+.role-card h3{font-size:17px;margin-bottom:4px}
+.role-card small{color:var(--muted)}
+
+/* ---------- LAYOUT ---------- */
+#app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.sidebar{background:var(--sidebar);color:#cdd2d8;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.sidebar .brand{display:flex;align-items:center;gap:10px;padding:18px 18px 14px}
+.sidebar .brand b{color:#fff;font-size:16px;font-weight:800}
+.sidebar .brand span{display:block;color:#9aa1a9;font-size:10.5px;font-weight:400}
+.nav{flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:11px;width:100%;background:none;border:0;color:#cdd2d8;
+  padding:10px 12px;border-radius:8px;font-size:13.5px;text-align:left}
+.nav button .i{width:18px;text-align:center}
+.nav button:hover{background:var(--sidebar-2);color:#fff}
+.nav button.active{background:var(--yellow);color:#22262b;font-weight:700}
+.who{padding:14px 16px;border-top:1px solid #363c44}
+.who .r{font-weight:700;color:#fff}.who .e{color:#9aa1a9;font-size:11px}
+.who button{margin-top:10px;background:#363c44;border:0;color:#cdd2d8;padding:7px 10px;border-radius:6px;width:100%}
+.who button:hover{background:#434a53;color:#fff}
+
+.main{min-width:0}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:13px 26px;
+  display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+.topbar h2{font-size:19px}
+.topbar .sub{color:var(--muted);font-size:12px}
+.topbar .tools{display:flex;gap:10px;align-items:center}
+select,.btn{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fff;font-size:13px}
+.btn.y{background:var(--yellow);border-color:var(--yellow-d);font-weight:700}
+.btn.y:hover{background:var(--yellow-d)}
+.btn.ghost:hover{background:#f6f7f9}
+.content{padding:22px 26px 60px}
+
+/* ---------- CARDS / KPIs ---------- */
+.kgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:16px}
+.kgrid.small{grid-template-columns:repeat(4,1fr)}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px;position:relative;
+  cursor:pointer;transition:.12s}
+.kpi:hover{box-shadow:0 6px 20px rgba(20,30,50,.08);transform:translateY(-2px)}
+.kpi .lbl{color:var(--muted);font-size:12px;margin-bottom:7px;display:flex;justify-content:space-between}
+.kpi .val{font-size:22px;font-weight:800;letter-spacing:.2px}
+.kpi .delta{font-size:12px;margin-top:6px;font-weight:600}
+.kpi .bar{height:4px;border-radius:3px;background:var(--yellow);margin-top:10px}
+.up{color:var(--good)} .down{color:var(--bad)} .neutral{color:var(--muted)}
+.chip{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:20px;background:#eef1f4;color:#4b5563}
+.kpi .drill{position:absolute;right:12px;bottom:12px;color:#c2c7cf;font-size:12px}
+
+.row{display:grid;gap:14px;margin-bottom:14px}
+.row.c2{grid-template-columns:1.55fr 1fr}
+.row.c2b{grid-template-columns:1fr 1fr}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel h3{font-size:14.5px;margin-bottom:2px}
+.panel .ph{color:var(--muted);font-size:12px;margin-bottom:12px}
+.panel .hd{display:flex;justify-content:space-between;align-items:flex-start}
+.link{color:var(--blue);font-size:12px;background:none;border:0}
+.link:hover{text-decoration:underline}
+canvas{max-width:100%}
+
+/* ---------- ALERTS ---------- */
+.alert{display:flex;align-items:center;gap:10px;border:1px solid #fde68a;
+  background:#fffbeb;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:13px}
+.alert .d{width:9px;height:9px;border-radius:50%;background:var(--warn)}
+.alert b{color:#92400e}
+
+/* ---------- TABLES ---------- */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
+tr:hover td{background:#fafbfc}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:600;display:inline-block}
+.b-pendiente{background:#fef3c7;color:#92400e}.b-en_picking{background:#dbeafe;color:#1e40af}
+.b-preparado{background:#e0e7ff;color:#3730a3}.b-despachado{background:#cffafe;color:#155e75}
+.b-entregado{background:#dcfce7;color:#166534}.b-cerrado{background:#e5e7eb;color:#374151}
+.b-urgente{background:#fee2e2;color:#991b1b}.b-alta{background:#ffedd5;color:#9a3412}.b-normal{background:#eef1f4;color:#4b5563}
+.iconbtn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 8px;font-size:12px;margin-right:5px}
+.iconbtn:hover{background:#f6f7f9}.iconbtn.del:hover{background:#fee2e2;border-color:#fecaca;color:#991b1b}
+.toolsrow{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+input[type=text]{border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit}
+
+/* ---------- DRAWER ---------- */
+#drawer{position:fixed;top:0;right:0;height:100vh;width:440px;max-width:92vw;background:#fff;
+  box-shadow:-8px 0 40px rgba(0,0,0,.18);transform:translateX(100%);transition:.22s;z-index:40;display:flex;flex-direction:column}
+#drawer.open{transform:none}
+#drawer .dh{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+#drawer .dh h3{font-size:16px}
+#drawer .db{padding:16px 18px;overflow:auto}
+#drawer .x{border:0;background:#f1f3f5;border-radius:6px;width:30px;height:30px;font-size:16px}
+#overlay{position:fixed;inset:0;background:rgba(15,20,30,.35);z-index:35;opacity:0;pointer-events:none;transition:.2s}
+#overlay.on{opacity:1;pointer-events:auto}
+
+/* ---------- MODAL ---------- */
+#modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:60}
+#modal.on{display:flex}
+.mbox{background:#fff;border-radius:14px;width:420px;max-width:92vw;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.mbox h3{font-size:17px;margin-bottom:6px}
+.mbox p{color:#4b5563;margin-bottom:16px;font-size:13.5px}
+.mbox .warnbox{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:8px;padding:10px 12px;font-size:12.5px;margin-bottom:16px}
+.mact{display:flex;gap:10px;justify-content:flex-end}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:700}
+.mfield{margin-bottom:12px}.mfield label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.mfield input{width:100%}
+
+/* ---------- PISTOLEO ---------- */
+.scanwrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.scanbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.scanbox.active{border-color:var(--yellow);box-shadow:0 0 0 3px #fff2b8}
+.scaninput{display:flex;gap:8px;margin:10px 0}
+.scaninput input{flex:1;font-size:15px;letter-spacing:1px}
+.rlinfo{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pill{background:#f3f4f6;border-radius:8px;padding:7px 11px;font-size:12px}
+.pill b{display:block;font-size:13px;color:#111}
+.samples{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.samples button{font-size:11px;background:#f3f4f6;border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:2px solid var(--line)}
+.tot .v{font-size:22px;font-weight:800}
+
+/* ---------- TOAST ---------- */
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:#22262b;color:#fff;padding:12px 20px;border-radius:10px;font-size:13.5px;z-index:70;
+  transition:.25s;opacity:0;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#toast.on{transform:translateX(-50%);opacity:1}
+#toast.ok{background:#166534}#toast.err{background:#991b1b}
+.muted{color:var(--muted)} .demo{font-size:11px;color:#9aa1a9}
+@media(max-width:1100px){.kgrid{grid-template-columns:repeat(3,1fr)}.row.c2,.row.c2b{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="brand"><div class="logo-badge">LK</div><h1>Control Logístico K</h1></div>
+  <p>Selecciona tu rol para ingresar &middot; <span class="demo">prototipo de demostración</span></p>
+  <div class="roles">
+    <div class="role-card" onclick="login('administrador')">
+      <div class="ic">📊</div><h3>Administrador</h3><small>Gerente de logística · acceso total y dashboard</small></div>
+    <div class="role-card" onclick="login('jefe_bodega')">
+      <div class="ic">🏷️</div><h3>Jefe de Bodega</h3><small>Pistoleo, solicitudes e inventario</small></div>
+    <div class="role-card" onclick="login('ayudante_bodega')">
+      <div class="ic">📦</div><h3>Ayudante de Bodega</h3><small>Pistoleo e ingreso (sin editar precios)</small></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo-badge">LK</div>
+      <div><b>Control Logístico K</b><span>Airnova · Logística</span></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="who"><div class="r" id="whoRole">—</div><div class="e" id="whoMail">—</div>
+      <button onclick="logout()">Cerrar sesión</button></div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <div><h2 id="pgTitle">Dashboard</h2><div class="sub" id="pgSub">Resumen ejecutivo</div></div>
+      <div class="tools" id="pgTools"></div>
+    </div>
+    <div class="content" id="view"></div>
+  </div>
+</div>
+
+<!-- DRAWER / OVERLAY / MODAL / TOAST -->
+<div id="overlay" onclick="closeDrawer()"></div>
+<div id="drawer"><div class="dh"><h3 id="drTitle"></h3><button class="x" onclick="closeDrawer()">×</button></div>
+  <div class="db" id="drBody"></div></div>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<div id="toast"></div>
+
+<script>
+const DATA = {"kpi": {"net2025": 29969689096, "gross2025": 31550861662, "devol2025": 1581172566, "net2026": 16163929801, "full2026": 32100388182, "growth": 0.0711, "margen": 33.0, "nprod": 200, "ncritico": 7}, "meses": ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"], "m2025": [2097103737, 1954786799, 2385923266, 2375043928, 2561571092, 2639813592, 2642923023, 2351984682, 2234472614, 2781718400, 2668997163, 3275350800], "m2026": [2238731556, 2033210194, 2617268292, 2600762285, 2625985561, 2942062318, 1105909595, 0, 0, 0, 0, 0], "preal": [2238731556, 2033210194, 2617268292, 2600762285, 2625985561, 2942062318, 1105909595, 0, 0, 0, 0, 0], "pproj": [0, 0, 0, 0, 0, 0, 1609490462, 2689539104, 2327485763, 2896426727, 2999870539, 3413645786], "por_suc": [{"cod": "SCL", "nombre": "Casa Matriz Santiago", "monto": 12017441713}, {"cod": "CCP", "nombre": "Concepción", "monto": 4482116837}, {"cod": "ANF", "nombre": "Antofagasta", "monto": 4171661848}, {"cod": "VAP", "nombre": "Viña del Mar", "monto": 3612275722}, {"cod": "PMC", "nombre": "Puerto Montt", "monto": 3003252177}, {"cod": "IQQ", "nombre": "Iquique", "monto": 2682940799}], "por_area": [{"area": "Venta directa (140)", "monto": 14521756232}, {"area": "Agentes región (180)", "monto": 8810804374}, {"area": "Mantención (240)", "monto": 4420292892}, {"area": "Aéreo urgente (220)", "monto": 3798008164}], "devol_suc": [{"nombre": "Casa Matriz Santiago", "monto": 633695707}, {"nombre": "Concepción", "monto": 240138580}, {"nombre": "Antofagasta", "monto": 218635879}, {"nombre": "Viña del Mar", "monto": 188796783}, {"nombre": "Puerto Montt", "monto": 159977477}, {"nombre": "Iquique", "monto": 139928140}], "margen_cat": [{"categoria": "Compresores de Tornillo", "ventas": 10689730000, "margen_pct": 30.4}, {"categoria": "Compresores Portátiles", "ventas": 3877420000, "margen_pct": 27.9}, {"categoria": "Sopladores", "ventas": 3203830000, "margen_pct": 29.7}, {"categoria": "Secadores Frigoríficos", "ventas": 2826030000, "margen_pct": 34.1}, {"categoria": "Bombas de Vacío", "ventas": 1587770000, "margen_pct": 29.9}, {"categoria": "Secadores por Adsorción", "ventas": 1572190000, "margen_pct": 34.6}, {"categoria": "Compresores de Pistón", "ventas": 1566162500, "margen_pct": 32.1}, {"categoria": "Repuestos y Kits de Servicio", "ventas": 1263892500, "margen_pct": 52.1}, {"categoria": "Filtros y Tratamiento de Aire", "ventas": 1261171000, "margen_pct": 44.8}, {"categoria": "Estanques de Aire", "ventas": 947691000, "margen_pct": 35.9}, {"categoria": "Controladores y Gestión", "ventas": 944048000, "margen_pct": 37.8}, {"categoria": "Boosters", "ventas": 656560000, "margen_pct": 29.2}, {"categoria": "Gestión de Condensados", "ventas": 633072500, "margen_pct": 41.5}, {"categoria": "Lubricantes y Fluidos", "ventas": 631781000, "margen_pct": 48.9}], "top": [{"sku": "ANV-CM-003", "nombre": "Compresor portátil AIRNOVA E2-M27", "cat": "Compresores Portátiles", "unidades": 28, "monto": 655480000}, {"sku": "ANV-CT-008", "nombre": "Compresor de tornillo AIRNOVA E7-22", "cat": "Compresores de Tornillo", "unidades": 23, "monto": 542110000}, {"sku": "ANV-CT-019", "nombre": "Compresor de tornillo AIRNOVA B3-83", "cat": "Compresores de Tornillo", "unidades": 8, "monto": 523120000}, {"sku": "ANV-CP-003", "nombre": "Compresor de pistón AIRNOVA E5-450/90D", "cat": "Compresores de Pistón", "unidades": 157, "monto": 469430000}, {"sku": "ANV-BV-003", "nombre": "Bomba de vacío AIRNOVA C2-105", "cat": "Bombas de Vacío", "unidades": 19, "monto": 467780000}, {"sku": "ANV-CT-024", "nombre": "Compresor de tornillo AIRNOVA C1-165", "cat": "Compresores de Tornillo", "unidades": 6, "monto": 463860000}, {"sku": "ANV-CM-001", "nombre": "Compresor portátil AIRNOVA E2-M13", "cat": "Compresores Portátiles", "unidades": 33, "monto": 459030000}, {"sku": "ANV-CT-010", "nombre": "Compresor de tornillo AIRNOVA E7-26", "cat": "Compresores de Tornillo", "unidades": 14, "monto": 435540000}, {"sku": "ANV-CT-001", "nombre": "Compresor de tornillo AIRNOVA E9-3", "cat": "Compresores de Tornillo", "unidades": 117, "monto": 358020000}, {"sku": "ANV-CT-009", "nombre": "Compresor de tornillo AIRNOVA E7-25", "cat": "Compresores de Tornillo", "unidades": 13, "monto": 330070000}], "critico": [{"sku": "ANV-CT-039", "nombre": "Compresor de tornillo AIRNOVA C6-205SFC", "stock": 0, "minimo": 8, "bodega": "BOD-SCL"}, {"sku": "ANV-RP-001", "nombre": "Elemento filtrante de aire ASD/BSD", "stock": 0, "minimo": 4, "bodega": "BOD-SCL"}, {"sku": "ANV-CT-019", "nombre": "Compresor de tornillo AIRNOVA B3-83", "stock": 1, "minimo": 4, "bodega": "BOD-SCL"}, {"sku": "ANV-SF-015", "nombre": "Secador frigorífico AIRNOVA E6-TG730", "stock": 2, "minimo": 4, "bodega": "BOD-SCL"}, {"sku": "ANV-SO-009", "nombre": "Soplador AIRNOVA B7-200", "stock": 3, "minimo": 8, "bodega": "BOD-SCL"}, {"sku": "ANV-CT-013", "nombre": "Compresor de tornillo AIRNOVA B1-40", "stock": 3, "minimo": 7, "bodega": "BOD-SCL"}, {"sku": "ANV-CG-005", "nombre": "AIRNOVA B8-Gateway", "stock": 3, "minimo": 4, "bodega": "BOD-SCL"}], "rls": [{"rl": "220877893287921", "prefijo": "220", "area": "Aéreo urgente (220)", "estado": "despachado", "prioridad": "urgente", "sucursal": "Antofagasta", "lineas": 2, "monto": 6000000, "fecha": "2026-07-09"}, {"rl": "140967929081003", "prefijo": "140", "area": "Venta directa (140)", "estado": "en_picking", "prioridad": "alta", "sucursal": "Casa Matriz Santiago", "lineas": 4, "monto": 21000000, "fecha": "2026-07-08"}, {"rl": "240383470174681", "prefijo": "240", "area": "Mantención (240)", "estado": "cerrado", "prioridad": "normal", "sucursal": "Antofagasta", "lineas": 2, "monto": 33000000, "fecha": "2026-07-05"}, {"rl": "140191614610033", "prefijo": "140", "area": "Venta directa (140)", "estado": "pendiente", "prioridad": "normal", "sucursal": "Viña del Mar", "lineas": 4, "monto": 27000000, "fecha": "2026-07-02"}, {"rl": "240345145061231", "prefijo": "240", "area": "Mantención (240)", "estado": "pendiente", "prioridad": "normal", "sucursal": "Viña del Mar", "lineas": 4, "monto": 12000000, "fecha": "2026-07-11"}, {"rl": "240378326616630", "prefijo": "240", "area": "Mantención (240)", "estado": "preparado", "prioridad": "alta", "sucursal": "Antofagasta", "lineas": 1, "monto": 14000000, "fecha": "2026-07-03"}, {"rl": "220991023740954", "prefijo": "220", "area": "Aéreo urgente (220)", "estado": "despachado", "prioridad": "urgente", "sucursal": "Casa Matriz Santiago", "lineas": 1, "monto": 6000000, "fecha": "2026-07-04"}, {"rl": "240309559729792", "prefijo": "240", "area": "Mantención (240)", "estado": "despachado", "prioridad": "normal", "sucursal": "Iquique", "lineas": 2, "monto": 20000000, "fecha": "2026-07-04"}, {"rl": "240332836791601", "prefijo": "240", "area": "Mantención (240)", "estado": "pendiente", "prioridad": "normal", "sucursal": "Puerto Montt", "lineas": 3, "monto": 16000000, "fecha": "2026-07-12"}, {"rl": "220469748212378", "prefijo": "220", "area": "Aéreo urgente (220)", "estado": "cerrado", "prioridad": "urgente", "sucursal": "Puerto Montt", "lineas": 5, "monto": 5000000, "fecha": "2026-07-05"}, {"rl": "180301467300245", "prefijo": "180", "area": "Agentes región (180)", "estado": "entregado", "prioridad": "alta", "sucursal": "Concepción", "lineas": 1, "monto": 24000000, "fecha": "2026-07-03"}, {"rl": "220589290075400", "prefijo": "220", "area": "Aéreo urgente (220)", "estado": "entregado", "prioridad": "urgente", "sucursal": "Iquique", "lineas": 1, "monto": 31000000, "fecha": "2026-07-02"}, {"rl": "200521178502551", "prefijo": "200", "area": "Devoluciones (200)", "estado": "cerrado", "prioridad": "normal", "sucursal": "Casa Matriz Santiago", "lineas": 4, "monto": 2000000, "fecha": "2026-07-08"}, {"rl": "240096690911114", "prefijo": "240", "area": "Mantención (240)", "estado": "despachado", "prioridad": "alta", "sucursal": "Antofagasta", "lineas": 4, "monto": 38000000, "fecha": "2026-07-08"}], "catalogo": [{"sku": "ANV-CT-001", "barra": "7800000000016", "nombre": "Compresor de tornillo AIRNOVA E9-3", "categoria": "Compresores de Tornillo", "precio": 3060000, "costo": 2060606, "serie": "SI", "stock": 28}, {"sku": "ANV-CT-002", "barra": "7800000000023", "nombre": "Compresor de tornillo AIRNOVA E9-4", "categoria": "Compresores de Tornillo", "precio": 4980000, "costo": 3408809, "serie": "SI", "stock": 29}, {"sku": "ANV-CT-003", "barra": "7800000000030", "nombre": "Compresor de tornillo AIRNOVA E9-6", "categoria": "Compresores de Tornillo", "precio": 8010000, "costo": 5686260, "serie": "SI", "stock": 53}, {"sku": "ANV-CT-004", "barra": "7800000000047", "nombre": "Compresor de tornillo AIRNOVA E8-8", "categoria": "Compresores de Tornillo", "precio": 11160000, "costo": 7553853, "serie": "SI", "stock": 34}, {"sku": "ANV-CT-005", "barra": "7800000000054", "nombre": "Compresor de tornillo AIRNOVA E8-10", "categoria": "Compresores de Tornillo", "precio": 13410000, "costo": 9033897, "serie": "SI", "stock": 5}, {"sku": "ANV-CT-006", "barra": "7800000000061", "nombre": "Compresor de tornillo AIRNOVA E8-13", "categoria": "Compresores de Tornillo", "precio": 15990000, "costo": 11197795, "serie": "SI", "stock": 33}, {"sku": "ANV-CT-007", "barra": "7800000000078", "nombre": "Compresor de tornillo AIRNOVA E8-15", "categoria": "Compresores de Tornillo", "precio": 18510000, "costo": 12644827, "serie": "SI", "stock": 48}, {"sku": "ANV-CT-008", "barra": "7800000000085", "nombre": "Compresor de tornillo AIRNOVA E7-22", "categoria": "Compresores de Tornillo", "precio": 23570000, "costo": 16558319, "serie": "SI", "stock": 32}, {"sku": "ANV-CT-009", "barra": "7800000000092", "nombre": "Compresor de tornillo AIRNOVA E7-25", "categoria": "Compresores de Tornillo", "precio": 25390000, "costo": 17899922, "serie": "SI", "stock": 1}, {"sku": "ANV-CT-010", "barra": "7800000000108", "nombre": "Compresor de tornillo AIRNOVA E7-26", "categoria": "Compresores de Tornillo", "precio": 31110000, "costo": 20917242, "serie": "SI", "stock": 19}, {"sku": "ANV-CT-011", "barra": "7800000000115", "nombre": "Compresor de tornillo AIRNOVA B1-28", "categoria": "Compresores de Tornillo", "precio": 34700000, "costo": 24675024, "serie": "SI", "stock": 38}, {"sku": "ANV-CT-012", "barra": "7800000000122", "nombre": "Compresor de tornillo AIRNOVA B1-34", "categoria": "Compresores de Tornillo", "precio": 35960000, "costo": 24478218, "serie": "SI", "stock": 5}, {"sku": "ANV-CT-013", "barra": "7800000000139", "nombre": "Compresor de tornillo AIRNOVA B1-40", "categoria": "Compresores de Tornillo", "precio": 42910000, "costo": 29644343, "serie": "SI", "stock": 30}, {"sku": "ANV-CT-014", "barra": "7800000000146", "nombre": "Compresor de tornillo AIRNOVA A9-40", "categoria": "Compresores de Tornillo", "precio": 41430000, "costo": 28065350, "serie": "SI", "stock": 1}, {"sku": "ANV-CT-015", "barra": "7800000000153", "nombre": "Compresor de tornillo AIRNOVA A9-50", "categoria": "Compresores de Tornillo", "precio": 49890000, "costo": 35212794, "serie": "SI", "stock": 14}, {"sku": "ANV-CT-016", "barra": "7800000000160", "nombre": "Compresor de tornillo AIRNOVA A9-60", "categoria": "Compresores de Tornillo", "precio": 53460000, "costo": 38109762, "serie": "SI", "stock": 44}, {"sku": "ANV-CT-017", "barra": "7800000000177", "nombre": "Compresor de tornillo AIRNOVA B3-65", "categoria": "Compresores de Tornillo", "precio": 55250000, "costo": 40138820, "serie": "SI", "stock": 7}, {"sku": "ANV-CT-018", "barra": "7800000000184", "nombre": "Compresor de tornillo AIRNOVA B3-75", "categoria": "Compresores de Tornillo", "precio": 57730000, "costo": 40579241, "serie": "SI", "stock": 31}, {"sku": "ANV-CT-019", "barra": "7800000000191", "nombre": "Compresor de tornillo AIRNOVA B3-83", "categoria": "Compresores de Tornillo", "precio": 65390000, "costo": 46207000, "serie": "SI", "stock": 49}, {"sku": "ANV-CT-020", "barra": "7800000000207", "nombre": "Compresor de tornillo AIRNOVA B9-85", "categoria": "Compresores de Tornillo", "precio": 69690000, "costo": 49084878, "serie": "SI", "stock": 39}, {"sku": "ANV-CT-021", "barra": "7800000000214", "nombre": "Compresor de tornillo AIRNOVA B9-105", "categoria": "Compresores de Tornillo", "precio": 72190000, "costo": 48696931, "serie": "SI", "stock": 42}, {"sku": "ANV-CT-022", "barra": "7800000000221", "nombre": "Compresor de tornillo AIRNOVA B9-125", "categoria": "Compresores de Tornillo", "precio": 71230000, "costo": 49020894, "serie": "SI", "stock": 58}, {"sku": "ANV-CT-023", "barra": "7800000000238", "nombre": "Compresor de tornillo AIRNOVA C1-140", "categoria": "Compresores de Tornillo", "precio": 73370000, "costo": 50261113, "serie": "SI", "stock": 31}, {"sku": "ANV-CT-024", "barra": "7800000000245", "nombre": "Compresor de tornillo AIRNOVA C1-165", "categoria": "Compresores de Tornillo", "precio": 77310000, "costo": 53155768, "serie": "SI", "stock": 16}, {"sku": "ANV-CT-025", "barra": "7800000000252", "nombre": "Compresor de tornillo AIRNOVA C6-175", "categoria": "Compresores de Tornillo", "precio": 87480000, "costo": 60573829, "serie": "SI", "stock": 57}, {"sku": "ANV-CT-026", "barra": "7800000000269", "nombre": "Compresor de tornillo AIRNOVA C6-205", "categoria": "Compresores de Tornillo", "precio": 88190000, "costo": 60298360, "serie": "SI", "stock": 0}, {"sku": "ANV-CT-027", "barra": "7800000000276", "nombre": "Compresor de tornillo AIRNOVA C6-240", "categoria": "Compresores de Tornillo", "precio": 90770000, "costo": 65758568, "serie": "SI", "stock": 23}, {"sku": "ANV-CT-028", "barra": "7800000000283", "nombre": "Compresor de tornillo AIRNOVA C7-305", "categoria": "Compresores de Tornillo", "precio": 99890000, "costo": 70533461, "serie": "SI", "stock": 19}, {"sku": "ANV-CT-029", "barra": "7800000000290", "nombre": "Compresor de tornillo AIRNOVA D1-350", "categoria": "Compresores de Tornillo", "precio": 97220000, "costo": 69301440, "serie": "SI", "stock": 9}, {"sku": "ANV-CT-030", "barra": "7800000000306", "nombre": "Compresor de tornillo AIRNOVA D1-445", "categoria": "Compresores de Tornillo", "precio": 100990000, "costo": 70011267, "serie": "SI", "stock": 43}, {"sku": "ANV-CT-031", "barra": "7800000000313", "nombre": "Compresor de tornillo AIRNOVA D4-475", "categoria": "Compresores de Tornillo", "precio": 117630000, "costo": 83263218, "serie": "SI", "stock": 39}, {"sku": "ANV-CT-032", "barra": "7800000000320", "nombre": "Compresor de tornillo AIRNOVA D4-575", "categoria": "Compresores de Tornillo", "precio": 115110000, "costo": 81767053, "serie": "SI", "stock": 12}, {"sku": "ANV-CT-033", "barra": "7800000000337", "nombre": "Compresor de tornillo AIRNOVA D7-660", "categoria": "Compresores de Tornillo", "precio": 124010000, "costo": 88723698, "serie": "SI", "stock": 33}, {"sku": "ANV-CT-034", "barra": "7800000000344", "nombre": "Compresor de tornillo AIRNOVA D7-782", "categoria": "Compresores de Tornillo", "precio": 117840000, "costo": 79400311, "serie": "SI", "stock": 10}, {"sku": "ANV-CT-035", "barra": "7800000000351", "nombre": "Compresor de tornillo AIRNOVA D7-855", "categoria": "Compresores de Tornillo", "precio": 123390000, "costo": 84768127, "serie": "SI", "stock": 48}, {"sku": "ANV-CT-036", "barra": "7800000000368", "nombre": "Compresor de tornillo AIRNOVA A9-50SFC", "categoria": "Compresores de Tornillo", "precio": 125560000, "costo": 91006258, "serie": "SI", "stock": 57}, {"sku": "ANV-CT-037", "barra": "7800000000375", "nombre": "Compresor de tornillo AIRNOVA B3-75SFC", "categoria": "Compresores de Tornillo", "precio": 142180000, "costo": 98050450, "serie": "SI", "stock": 21}, {"sku": "ANV-CT-038", "barra": "7800000000382", "nombre": "Compresor de tornillo AIRNOVA B9-105SFC", "categoria": "Compresores de Tornillo", "precio": 142320000, "costo": 98792195, "serie": "SI", "stock": 42}, {"sku": "ANV-CT-039", "barra": "7800000000399", "nombre": "Compresor de tornillo AIRNOVA C6-205SFC", "categoria": "Compresores de Tornillo", "precio": 151860000, "costo": 105952070, "serie": "SI", "stock": 59}, {"sku": "ANV-CT-040", "barra": "7800000000405", "nombre": "Compresor de tornillo AIRNOVA D4-575SFC", "categoria": "Compresores de Tornillo", "precio": 142930000, "costo": 98022986, "serie": "SI", "stock": 28}, {"sku": "ANV-CT-041", "barra": "7800000000412", "nombre": "Compresor de tornillo AIRNOVA E8-10T", "categoria": "Compresores de Tornillo", "precio": 153380000, "costo": 105328121, "serie": "SI", "stock": 31}, {"sku": "ANV-CT-042", "barra": "7800000000429", "nombre": "Compresor de tornillo AIRNOVA E7-22T", "categoria": "Compresores de Tornillo", "precio": 158220000, "costo": 114278838, "serie": "SI", "stock": 57}, {"sku": "ANV-CT-043", "barra": "7800000000436", "nombre": "Compresor de tornillo AIRNOVA B1-34T", "categoria": "Compresores de Tornillo", "precio": 158410000, "costo": 108397106, "serie": "SI", "stock": 15}, {"sku": "ANV-CT-044", "barra": "7800000000443", "nombre": "Compresor de tornillo AIRNOVA A9-50T", "categoria": "Compresores de Tornillo", "precio": 176490000, "costo": 123637153, "serie": "SI", "stock": 20}, {"sku": "ANV-CP-001", "barra": "7800000000450", "nombre": "Compresor de pistón AIRNOVA E5-250/24W", "categoria": "Compresores de Pistón", "precio": 848500, "costo": 556076, "serie": "SI", "stock": 25}, {"sku": "ANV-CP-002", "barra": "7800000000467", "nombre": "Compresor de pistón AIRNOVA E5-350/40W", "categoria": "Compresores de Pistón", "precio": 1690000, "costo": 1160917, "serie": "SI", "stock": 42}, {"sku": "ANV-CP-003", "barra": "7800000000474", "nombre": "Compresor de pistón AIRNOVA E5-450/90D", "categoria": "Compresores de Pistón", "precio": 2990000, "costo": 2020539, "serie": "SI", "stock": 16}, {"sku": "ANV-CP-004", "barra": "7800000000481", "nombre": "Compresor de pistón AIRNOVA E5-660/90D", "categoria": "Compresores de Pistón", "precio": 3790000, "costo": 2552793, "serie": "SI", "stock": 12}, {"sku": "ANV-CP-005", "barra": "7800000000498", "nombre": "Compresor de pistón AIRNOVA D2-EPC340", "categoria": "Compresores de Pistón", "precio": 5630000, "costo": 3837317, "serie": "SI", "stock": 40}, {"sku": "ANV-CP-006", "barra": "7800000000504", "nombre": "Compresor de pistón AIRNOVA D2-EPC440", "categoria": "Compresores de Pistón", "precio": 6980000, "costo": 4883392, "serie": "SI", "stock": 27}, {"sku": "ANV-CP-007", "barra": "7800000000511", "nombre": "Compresor de pistón AIRNOVA D2-EPC550-100", "categoria": "Compresores de Pistón", "precio": 7330000, "costo": 5072413, "serie": "SI", "stock": 51}, {"sku": "ANV-CP-008", "barra": "7800000000528", "nombre": "Compresor de pistón AIRNOVA D2-EPC750-350", "categoria": "Compresores de Pistón", "precio": 9450000, "costo": 6445006, "serie": "SI", "stock": 51}, {"sku": "ANV-CP-009", "barra": "7800000000535", "nombre": "Compresor de pistón AIRNOVA D9-230", "categoria": "Compresores de Pistón", "precio": 10250000, "costo": 7048600, "serie": "SI", "stock": 48}, {"sku": "ANV-CP-010", "barra": "7800000000542", "nombre": "Compresor de pistón AIRNOVA D9-420", "categoria": "Compresores de Pistón", "precio": 11350000, "costo": 7677721, "serie": "SI", "stock": 58}, {"sku": "ANV-CM-001", "barra": "7800000000559", "nombre": "Compresor portátil AIRNOVA E2-M13", "categoria": "Compresores Portátiles", "precio": 13910000, "costo": 10378805, "serie": "SI", "stock": 12}, {"sku": "ANV-CM-002", "barra": "7800000000566", "nombre": "Compresor portátil AIRNOVA E2-M17", "categoria": "Compresores Portátiles", "precio": 19200000, "costo": 13562327, "serie": "SI", "stock": 56}, {"sku": "ANV-CM-003", "barra": "7800000000573", "nombre": "Compresor portátil AIRNOVA E2-M27", "categoria": "Compresores Portátiles", "precio": 23410000, "costo": 16421889, "serie": "SI", "stock": 13}, {"sku": "ANV-CM-004", "barra": "7800000000580", "nombre": "Compresor portátil AIRNOVA E2-M31", "categoria": "Compresores Portátiles", "precio": 30680000, "costo": 22744369, "serie": "SI", "stock": 24}, {"sku": "ANV-CM-005", "barra": "7800000000597", "nombre": "Compresor portátil AIRNOVA E2-M50", "categoria": "Compresores Portátiles", "precio": 33900000, "costo": 24679318, "serie": "SI", "stock": 14}, {"sku": "ANV-CM-006", "barra": "7800000000603", "nombre": "Compresor portátil AIRNOVA E2-M57", "categoria": "Compresores Portátiles", "precio": 41620000, "costo": 29134147, "serie": "SI", "stock": 37}, {"sku": "ANV-CM-007", "barra": "7800000000610", "nombre": "Compresor portátil AIRNOVA E2-M59", "categoria": "Compresores Portátiles", "precio": 49030000, "costo": 35412811, "serie": "SI", "stock": 58}, {"sku": "ANV-CM-008", "barra": "7800000000627", "nombre": "Compresor portátil AIRNOVA E2-M82", "categoria": "Compresores Portátiles", "precio": 55840000, "costo": 40302429, "serie": "SI", "stock": 20}, {"sku": "ANV-CM-009", "barra": "7800000000634", "nombre": "Compresor portátil AIRNOVA E2-M100", "categoria": "Compresores Portátiles", "precio": 56130000, "costo": 39845081, "serie": "SI", "stock": 13}, {"sku": "ANV-CM-010", "barra": "7800000000641", "nombre": "Compresor portátil AIRNOVA E2-M114", "categoria": "Compresores Portátiles", "precio": 62560000, "costo": 46589438, "serie": "SI", "stock": 8}, {"sku": "ANV-CM-011", "barra": "7800000000658", "nombre": "Compresor portátil AIRNOVA E2-M125", "categoria": "Compresores Portátiles", "precio": 77820000, "costo": 57517068, "serie": "SI", "stock": 8}, {"sku": "ANV-CM-012", "barra": "7800000000665", "nombre": "Compresor portátil AIRNOVA E2-M171", "categoria": "Compresores Portátiles", "precio": 78660000, "costo": 54632240, "serie": "SI", "stock": 31}, {"sku": "ANV-CM-013", "barra": "7800000000672", "nombre": "Compresor portátil AIRNOVA E2-M235", "categoria": "Compresores Portátiles", "precio": 92530000, "costo": 69003719, "serie": "SI", "stock": 22}, {"sku": "ANV-CM-014", "barra": "7800000000689", "nombre": "Compresor portátil AIRNOVA E2-M255", "categoria": "Compresores Portátiles", "precio": 89490000, "costo": 64360586, "serie": "SI", "stock": 53}, {"sku": "ANV-SF-001", "barra": "7800000000696", "nombre": "Secador frigorífico AIRNOVA E6-TA5", "categoria": "Secadores Frigoríficos", "precio": 1690000, "costo": 1138654, "serie": "NO", "stock": 57}, {"sku": "ANV-SF-002", "barra": "7800000000702", "nombre": "Secador frigorífico AIRNOVA E6-TA8", "categoria": "Secadores Frigoríficos", "precio": 3070000, "costo": 1965964, "serie": "NO", "stock": 54}, {"sku": "ANV-SF-003", "barra": "7800000000719", "nombre": "Secador frigorífico AIRNOVA E6-TA11", "categoria": "Secadores Frigoríficos", "precio": 4370000, "costo": 2895691, "serie": "NO", "stock": 2}, {"sku": "ANV-SF-004", "barra": "7800000000726", "nombre": "Secador frigorífico AIRNOVA E6-TB19", "categoria": "Secadores Frigoríficos", "precio": 5720000, "costo": 3887681, "serie": "NO", "stock": 45}, {"sku": "ANV-SF-005", "barra": "7800000000733", "nombre": "Secador frigorífico AIRNOVA E6-TB26", "categoria": "Secadores Frigoríficos", "precio": 7450000, "costo": 4803633, "serie": "NO", "stock": 4}, {"sku": "ANV-SF-006", "barra": "7800000000740", "nombre": "Secador frigorífico AIRNOVA E6-TC36", "categoria": "Secadores Frigoríficos", "precio": 9260000, "costo": 6224020, "serie": "NO", "stock": 60}, {"sku": "ANV-SF-007", "barra": "7800000000757", "nombre": "Secador frigorífico AIRNOVA E6-TC44", "categoria": "Secadores Frigoríficos", "precio": 10480000, "costo": 6812614, "serie": "NO", "stock": 17}, {"sku": "ANV-SF-008", "barra": "7800000000764", "nombre": "Secador frigorífico AIRNOVA E6-TD61", "categoria": "Secadores Frigoríficos", "precio": 13590000, "costo": 9076945, "serie": "NO", "stock": 52}, {"sku": "ANV-SF-009", "barra": "7800000000771", "nombre": "Secador frigorífico AIRNOVA E6-TE91", "categoria": "Secadores Frigoríficos", "precio": 14390000, "costo": 9510754, "serie": "NO", "stock": 10}, {"sku": "ANV-SF-010", "barra": "7800000000788", "nombre": "Secador frigorífico AIRNOVA E6-TF174", "categoria": "Secadores Frigoríficos", "precio": 15490000, "costo": 9998238, "serie": "NO", "stock": 7}, {"sku": "ANV-SF-011", "barra": "7800000000795", "nombre": "Secador frigorífico AIRNOVA E6-TF230", "categoria": "Secadores Frigoríficos", "precio": 17820000, "costo": 11844289, "serie": "NO", "stock": 28}, {"sku": "ANV-SF-012", "barra": "7800000000801", "nombre": "Secador frigorífico AIRNOVA E6-TG340", "categoria": "Secadores Frigoríficos", "precio": 19380000, "costo": 12504509, "serie": "NO", "stock": 30}, {"sku": "ANV-SF-013", "barra": "7800000000818", "nombre": "Secador frigorífico AIRNOVA E6-TG420", "categoria": "Secadores Frigoríficos", "precio": 20740000, "costo": 13831967, "serie": "NO", "stock": 17}, {"sku": "ANV-SF-014", "barra": "7800000000825", "nombre": "Secador frigorífico AIRNOVA E6-TG520", "categoria": "Secadores Frigoríficos", "precio": 23110000, "costo": 15747297, "serie": "NO", "stock": 59}, {"sku": "ANV-SF-015", "barra": "7800000000832", "nombre": "Secador frigorífico AIRNOVA E6-TG730", "categoria": "Secadores Frigoríficos", "precio": 27310000, "costo": 17405790, "serie": "NO", "stock": 13}, {"sku": "ANV-SA-001", "barra": "7800000000849", "nombre": "Secador por adsorción AIRNOVA C4-12", "categoria": "Secadores por Adsorción", "precio": 3370000, "costo": 2254267, "serie": "NO", "stock": 53}, {"sku": "ANV-SA-002", "barra": "7800000000856", "nombre": "Secador por adsorción AIRNOVA C4-17", "categoria": "Secadores por Adsorción", "precio": 5550000, "costo": 3555253, "serie": "NO", "stock": 26}, {"sku": "ANV-SA-003", "barra": "7800000000863", "nombre": "Secador por adsorción AIRNOVA C4-25", "categoria": "Secadores por Adsorción", "precio": 9080000, "costo": 6026860, "serie": "NO", "stock": 24}, {"sku": "ANV-SA-004", "barra": "7800000000870", "nombre": "Secador por adsorción AIRNOVA C4-33", "categoria": "Secadores por Adsorción", "precio": 11510000, "costo": 7769571, "serie": "NO", "stock": 40}, {"sku": "ANV-SA-005", "barra": "7800000000887", "nombre": "Secador por adsorción AIRNOVA C4-46", "categoria": "Secadores por Adsorción", "precio": 15350000, "costo": 9880083, "serie": "NO", "stock": 33}, {"sku": "ANV-SA-006", "barra": "7800000000894", "nombre": "Secador por adsorción AIRNOVA D8-40", "categoria": "Secadores por Adsorción", "precio": 16980000, "costo": 11144984, "serie": "NO", "stock": 31}, {"sku": "ANV-SA-007", "barra": "7800000000900", "nombre": "Secador por adsorción AIRNOVA D8-70", "categoria": "Secadores por Adsorción", "precio": 21150000, "costo": 13922176, "serie": "NO", "stock": 43}, {"sku": "ANV-SA-008", "barra": "7800000000917", "nombre": "Secador por adsorción AIRNOVA D8-110", "categoria": "Secadores por Adsorción", "precio": 25640000, "costo": 17157100, "serie": "NO", "stock": 20}, {"sku": "ANV-SA-009", "barra": "7800000000924", "nombre": "Secador por adsorción AIRNOVA E1-240", "categoria": "Secadores por Adsorción", "precio": 30310000, "costo": 19361921, "serie": "NO", "stock": 45}, {"sku": "ANV-SA-010", "barra": "7800000000931", "nombre": "Secador por adsorción AIRNOVA F2-250", "categoria": "Secadores por Adsorción", "precio": 31560000, "costo": 20561819, "serie": "NO", "stock": 53}, {"sku": "ANV-SO-001", "barra": "7800000000948", "nombre": "Soplador AIRNOVA E4-11", "categoria": "Sopladores", "precio": 5780000, "costo": 3964645, "serie": "SI", "stock": 53}, {"sku": "ANV-SO-002", "barra": "7800000000955", "nombre": "Soplador AIRNOVA E4-21", "categoria": "Sopladores", "precio": 8850000, "costo": 6169533, "serie": "SI", "stock": 39}, {"sku": "ANV-SO-003", "barra": "7800000000962", "nombre": "Soplador AIRNOVA E4-31", "categoria": "Sopladores", "precio": 13680000, "costo": 9406348, "serie": "SI", "stock": 28}, {"sku": "ANV-SO-004", "barra": "7800000000979", "nombre": "Soplador AIRNOVA E4-42", "categoria": "Sopladores", "precio": 18120000, "costo": 13113496, "serie": "SI", "stock": 20}, {"sku": "ANV-SO-005", "barra": "7800000000986", "nombre": "Soplador AIRNOVA E4-51", "categoria": "Sopladores", "precio": 23790000, "costo": 17134404, "serie": "SI", "stock": 4}, {"sku": "ANV-SO-006", "barra": "7800000000993", "nombre": "Soplador AIRNOVA E4-61", "categoria": "Sopladores", "precio": 29590000, "costo": 19968307, "serie": "SI", "stock": 53}, {"sku": "ANV-SO-007", "barra": "7800000001006", "nombre": "Soplador AIRNOVA E4-71", "categoria": "Sopladores", "precio": 37400000, "costo": 26883776, "serie": "SI", "stock": 2}, {"sku": "ANV-SO-008", "barra": "7800000001013", "nombre": "Soplador AIRNOVA B7-100", "categoria": "Sopladores", "precio": 43340000, "costo": 31372810, "serie": "SI", "stock": 17}, {"sku": "ANV-SO-009", "barra": "7800000001020", "nombre": "Soplador AIRNOVA B7-200", "categoria": "Sopladores", "precio": 48780000, "costo": 33234469, "serie": "SI", "stock": 55}, {"sku": "ANV-SO-010", "barra": "7800000001037", "nombre": "Soplador AIRNOVA B7-300", "categoria": "Sopladores", "precio": 52350000, "costo": 35805822, "serie": "SI", "stock": 38}, {"sku": "ANV-SO-011", "barra": "7800000001044", "nombre": "Soplador AIRNOVA B5-121", "categoria": "Sopladores", "precio": 57700000, "costo": 38963863, "serie": "SI", "stock": 2}, {"sku": "ANV-SO-012", "barra": "7800000001051", "nombre": "Soplador AIRNOVA C3-221", "categoria": "Sopladores", "precio": 63550000, "costo": 46212117, "serie": "SI", "stock": 43}, {"sku": "ANV-SO-013", "barra": "7800000001068", "nombre": "Soplador AIRNOVA C9-410", "categoria": "Sopladores", "precio": 68550000, "costo": 49075490, "serie": "SI", "stock": 45}, {"sku": "ANV-SO-014", "barra": "7800000001075", "nombre": "Soplador AIRNOVA D3-620", "categoria": "Sopladores", "precio": 76690000, "costo": 53352345, "serie": "SI", "stock": 17}, {"sku": "ANV-SO-015", "barra": "7800000001082", "nombre": "Soplador AIRNOVA D3-720", "categoria": "Sopladores", "precio": 88900000, "costo": 64696412, "serie": "SI", "stock": 36}, {"sku": "ANV-SO-016", "barra": "7800000001099", "nombre": "Soplador AIRNOVA D6-1600", "categoria": "Sopladores", "precio": 90700000, "costo": 64599339, "serie": "SI", "stock": 22}, {"sku": "ANV-FT-001", "barra": "7800000001105", "nombre": "Filtro KE 34 KB", "categoria": "Filtros y Tratamiento de Aire", "precio": 171500, "costo": 92791, "serie": "NO", "stock": 19}, {"sku": "ANV-FT-002", "barra": "7800000001112", "nombre": "Filtro KE 34 KC", "categoria": "Filtros y Tratamiento de Aire", "precio": 297000, "costo": 164385, "serie": "NO", "stock": 41}, {"sku": "ANV-FT-003", "barra": "7800000001129", "nombre": "Filtro KE 68 KB", "categoria": "Filtros y Tratamiento de Aire", "precio": 401000, "costo": 224925, "serie": "NO", "stock": 50}, {"sku": "ANV-FT-004", "barra": "7800000001136", "nombre": "Filtro KE 68 KC", "categoria": "Filtros y Tratamiento de Aire", "precio": 496000, "costo": 274637, "serie": "NO", "stock": 36}, {"sku": "ANV-FT-005", "barra": "7800000001143", "nombre": "Filtro KE 91 KD", "categoria": "Filtros y Tratamiento de Aire", "precio": 666000, "costo": 376636, "serie": "NO", "stock": 1}, {"sku": "ANV-FT-006", "barra": "7800000001150", "nombre": "Filtro KE 142 KE", "categoria": "Filtros y Tratamiento de Aire", "precio": 769000, "costo": 438541, "serie": "NO", "stock": 41}, {"sku": "ANV-FT-007", "barra": "7800000001167", "nombre": "Filtro KE 201 KOR", "categoria": "Filtros y Tratamiento de Aire", "precio": 898000, "costo": 481486, "serie": "NO", "stock": 8}, {"sku": "ANV-FT-008", "barra": "7800000001174", "nombre": "Filtro KE 251 KOX", "categoria": "Filtros y Tratamiento de Aire", "precio": 1120000, "costo": 624634, "serie": "NO", "stock": 25}, {"sku": "ANV-FT-009", "barra": "7800000001181", "nombre": "Filtro KE 351 KOC", "categoria": "Filtros y Tratamiento de Aire", "precio": 1210000, "costo": 645263, "serie": "NO", "stock": 29}, {"sku": "ANV-FT-010", "barra": "7800000001198", "nombre": "Filtro KE 451 KB", "categoria": "Filtros y Tratamiento de Aire", "precio": 1490000, "costo": 802862, "serie": "NO", "stock": 12}, {"sku": "ANV-FT-011", "barra": "7800000001204", "nombre": "Prefiltro KA 68", "categoria": "Filtros y Tratamiento de Aire", "precio": 1590000, "costo": 882852, "serie": "NO", "stock": 1}, {"sku": "ANV-FT-012", "barra": "7800000001211", "nombre": "Microfiltro KD 142", "categoria": "Filtros y Tratamiento de Aire", "precio": 1710000, "costo": 946796, "serie": "NO", "stock": 49}, {"sku": "ANV-FT-013", "barra": "7800000001228", "nombre": "Filtro de carbón activado KOC 201", "categoria": "Filtros y Tratamiento de Aire", "precio": 1900000, "costo": 1081341, "serie": "NO", "stock": 53}, {"sku": "ANV-FT-014", "barra": "7800000001235", "nombre": "Filtro estéril KES 91", "categoria": "Filtros y Tratamiento de Aire", "precio": 1980000, "costo": 1107835, "serie": "NO", "stock": 17}, {"sku": "ANV-FT-015", "barra": "7800000001242", "nombre": "Separador ciclónico ZK 47", "categoria": "Filtros y Tratamiento de Aire", "precio": 2150000, "costo": 1172641, "serie": "NO", "stock": 15}, {"sku": "ANV-FT-016", "barra": "7800000001259", "nombre": "Purificador de aire KP 200", "categoria": "Filtros y Tratamiento de Aire", "precio": 2460000, "costo": 1331352, "serie": "NO", "stock": 49}, {"sku": "ANV-GC-001", "barra": "7800000001266", "nombre": "ECO-DRAIN 31", "categoria": "Gestión de Condensados", "precio": 214500, "costo": 126917, "serie": "NO", "stock": 9}, {"sku": "ANV-GC-002", "barra": "7800000001273", "nombre": "ECO-DRAIN 32", "categoria": "Gestión de Condensados", "precio": 506000, "costo": 292501, "serie": "NO", "stock": 50}, {"sku": "ANV-GC-003", "barra": "7800000001280", "nombre": "ECO-DRAIN 33", "categoria": "Gestión de Condensados", "precio": 990000, "costo": 596989, "serie": "NO", "stock": 3}, {"sku": "ANV-GC-004", "barra": "7800000001297", "nombre": "ECO-DRAIN 34", "categoria": "Gestión de Condensados", "precio": 1260000, "costo": 714030, "serie": "NO", "stock": 40}, {"sku": "ANV-GC-005", "barra": "7800000001303", "nombre": "AQUAMAT CF 3", "categoria": "Gestión de Condensados", "precio": 1730000, "costo": 1038179, "serie": "NO", "stock": 7}, {"sku": "ANV-GC-006", "barra": "7800000001310", "nombre": "AQUAMAT CF 9", "categoria": "Gestión de Condensados", "precio": 2360000, "costo": 1410332, "serie": "NO", "stock": 28}, {"sku": "ANV-GC-007", "barra": "7800000001327", "nombre": "AQUAMAT CF 19", "categoria": "Gestión de Condensados", "precio": 2670000, "costo": 1506199, "serie": "NO", "stock": 6}, {"sku": "ANV-GC-008", "barra": "7800000001334", "nombre": "AQUAMAT CF 75", "categoria": "Gestión de Condensados", "precio": 3350000, "costo": 1974638, "serie": "NO", "stock": 40}, {"sku": "ANV-CG-001", "barra": "7800000001341", "nombre": "NOVA AIR MANAGER 4.0", "categoria": "Controladores y Gestión", "precio": 914000, "costo": 588768, "serie": "NO", "stock": 34}, {"sku": "ANV-CG-002", "barra": "7800000001358", "nombre": "NOVA CONTROL 2", "categoria": "Controladores y Gestión", "precio": 3220000, "costo": 1917793, "serie": "NO", "stock": 41}, {"sku": "ANV-CG-003", "barra": "7800000001365", "nombre": "NOVA CONTROL SMART", "categoria": "Controladores y Gestión", "precio": 6160000, "costo": 3757903, "serie": "NO", "stock": 40}, {"sku": "ANV-CG-004", "barra": "7800000001372", "nombre": "NOVA NETWORK", "categoria": "Controladores y Gestión", "precio": 9080000, "costo": 5827280, "serie": "NO", "stock": 51}, {"sku": "ANV-CG-005", "barra": "7800000001389", "nombre": "AIRNOVA B8-Gateway", "categoria": "Controladores y Gestión", "precio": 11390000, "costo": 6844539, "serie": "NO", "stock": 23}, {"sku": "ANV-EA-001", "barra": "7800000001396", "nombre": "Estanque acumulador AIRNOVA A4-L11bar", "categoria": "Estanques de Aire", "precio": 359000, "costo": 230738, "serie": "NO", "stock": 4}, {"sku": "ANV-EA-002", "barra": "7800000001402", "nombre": "Estanque acumulador AIRNOVA A6-L11bar", "categoria": "Estanques de Aire", "precio": 910000, "costo": 587284, "serie": "NO", "stock": 43}, {"sku": "ANV-EA-003", "barra": "7800000001419", "nombre": "Estanque acumulador AIRNOVA A8-L11bar", "categoria": "Estanques de Aire", "precio": 1670000, "costo": 1043456, "serie": "NO", "stock": 12}, {"sku": "ANV-EA-004", "barra": "7800000001426", "nombre": "Estanque acumulador AIRNOVA A1-L11bar", "categoria": "Estanques de Aire", "precio": 2410000, "costo": 1513278, "serie": "NO", "stock": 12}, {"sku": "ANV-EA-005", "barra": "7800000001433", "nombre": "Estanque acumulador AIRNOVA A2-L16bar", "categoria": "Estanques de Aire", "precio": 3130000, "costo": 2068158, "serie": "NO", "stock": 52}, {"sku": "ANV-EA-006", "barra": "7800000001440", "nombre": "Estanque acumulador AIRNOVA A3-L11bar", "categoria": "Estanques de Aire", "precio": 4140000, "costo": 2563180, "serie": "NO", "stock": 30}, {"sku": "ANV-EA-007", "barra": "7800000001457", "nombre": "Estanque acumulador AIRNOVA A5-L16bar", "categoria": "Estanques de Aire", "precio": 4730000, "costo": 2973117, "serie": "NO", "stock": 16}, {"sku": "ANV-EA-008", "barra": "7800000001464", "nombre": "Estanque acumulador AIRNOVA A7-L11bar", "categoria": "Estanques de Aire", "precio": 5240000, "costo": 3426338, "serie": "NO", "stock": 11}, {"sku": "ANV-EA-009", "barra": "7800000001471", "nombre": "Estanque acumulador AIRNOVA A6-Linox16bar", "categoria": "Estanques de Aire", "precio": 6620000, "costo": 4156116, "serie": "NO", "stock": 45}, {"sku": "ANV-BV-001", "barra": "7800000001488", "nombre": "Bomba de vacío AIRNOVA B2-40", "categoria": "Bombas de Vacío", "precio": 7240000, "costo": 5088953, "serie": "SI", "stock": 0}, {"sku": "ANV-BV-002", "barra": "7800000001495", "nombre": "Bomba de vacío AIRNOVA B4-65", "categoria": "Bombas de Vacío", "precio": 15480000, "costo": 10410942, "serie": "SI", "stock": 48}, {"sku": "ANV-BV-003", "barra": "7800000001501", "nombre": "Bomba de vacío AIRNOVA C2-105", "categoria": "Bombas de Vacío", "precio": 24620000, "costo": 17762196, "serie": "SI", "stock": 30}, {"sku": "ANV-BV-004", "barra": "7800000001518", "nombre": "Bomba de vacío AIRNOVA C8-205", "categoria": "Bombas de Vacío", "precio": 39690000, "costo": 27884331, "serie": "SI", "stock": 34}, {"sku": "ANV-BV-005", "barra": "7800000001525", "nombre": "Bomba de vacío AIRNOVA D5-575", "categoria": "Bombas de Vacío", "precio": 51870000, "costo": 36548667, "serie": "SI", "stock": 45}, {"sku": "ANV-BV-006", "barra": "7800000001532", "nombre": "Bomba de vacío AIRNOVA F1-100", "categoria": "Bombas de Vacío", "precio": 58950000, "costo": 40035123, "serie": "SI", "stock": 2}, {"sku": "ANV-BO-001", "barra": "7800000001549", "nombre": "Booster AIRNOVA C5-2", "categoria": "Boosters", "precio": 8760000, "costo": 6327724, "serie": "SI", "stock": 11}, {"sku": "ANV-BO-002", "barra": "7800000001556", "nombre": "Booster AIRNOVA E3-351-G", "categoria": "Boosters", "precio": 19090000, "costo": 13748605, "serie": "SI", "stock": 14}, {"sku": "ANV-BO-003", "barra": "7800000001563", "nombre": "Booster AIRNOVA E3-502-G", "categoria": "Boosters", "precio": 31360000, "costo": 21442848, "serie": "SI", "stock": 17}, {"sku": "ANV-BO-004", "barra": "7800000001570", "nombre": "Booster AIRNOVA B6-C", "categoria": "Boosters", "precio": 40530000, "costo": 27469469, "serie": "SI", "stock": 49}, {"sku": "ANV-LU-001", "barra": "7800000001587", "nombre": "NOVA FLUID S-460 5 L", "categoria": "Lubricantes y Fluidos", "precio": 47000, "costo": 24222, "serie": "NO", "stock": 22}, {"sku": "ANV-LU-002", "barra": "7800000001594", "nombre": "NOVA FLUID S-460 20 L", "categoria": "Lubricantes y Fluidos", "precio": 126000, "costo": 63608, "serie": "NO", "stock": 34}, {"sku": "ANV-LU-003", "barra": "7800000001600", "nombre": "NOVA FLUID M-460 20 L", "categoria": "Lubricantes y Fluidos", "precio": 217500, "costo": 112490, "serie": "NO", "stock": 44}, {"sku": "ANV-LU-004", "barra": "7800000001617", "nombre": "NOVA FLUID M-460 208 L", "categoria": "Lubricantes y Fluidos", "precio": 355000, "costo": 184262, "serie": "NO", "stock": 60}, {"sku": "ANV-LU-005", "barra": "7800000001624", "nombre": "NOVA FLUID MOL 20 L", "categoria": "Lubricantes y Fluidos", "precio": 472500, "costo": 243459, "serie": "NO", "stock": 33}, {"sku": "ANV-LU-006", "barra": "7800000001631", "nombre": "NOVA FLUID FG-460 5 L", "categoria": "Lubricantes y Fluidos", "precio": 534000, "costo": 272053, "serie": "NO", "stock": 32}, {"sku": "ANV-LU-007", "barra": "7800000001648", "nombre": "NOVA FLUID FG-460 20 L", "categoria": "Lubricantes y Fluidos", "precio": 679000, "costo": 351201, "serie": "NO", "stock": 39}, {"sku": "ANV-LU-008", "barra": "7800000001655", "nombre": "NOVA FLUID PLUS 20 L", "categoria": "Lubricantes y Fluidos", "precio": 856000, "costo": 440466, "serie": "NO", "stock": 48}, {"sku": "ANV-LU-009", "barra": "7800000001662", "nombre": "Grasa NOVA 1 kg", "categoria": "Lubricantes y Fluidos", "precio": 991500, "costo": 486502, "serie": "NO", "stock": 10}, {"sku": "ANV-RP-001", "barra": "7800000001679", "nombre": "Elemento filtrante de aire ASD/BSD", "categoria": "Repuestos y Kits de Servicio", "precio": 18500, "costo": 8602, "serie": "NO", "stock": 25}, {"sku": "ANV-RP-002", "barra": "7800000001686", "nombre": "Elemento filtrante de aire CSD/DSD", "categoria": "Repuestos y Kits de Servicio", "precio": 49000, "costo": 24195, "serie": "NO", "stock": 54}, {"sku": "ANV-RP-003", "barra": "7800000001693", "nombre": "Elemento filtrante de aire SK/SM", "categoria": "Repuestos y Kits de Servicio", "precio": 78000, "costo": 38388, "serie": "NO", "stock": 50}, {"sku": "ANV-RP-004", "barra": "7800000001709", "nombre": "Cartucho separador de aceite ASD", "categoria": "Repuestos y Kits de Servicio", "precio": 117500, "costo": 55521, "serie": "NO", "stock": 44}, {"sku": "ANV-RP-005", "barra": "7800000001716", "nombre": "Cartucho separador de aceite CSD", "categoria": "Repuestos y Kits de Servicio", "precio": 164500, "costo": 77239, "serie": "NO", "stock": 57}, {"sku": "ANV-RP-006", "barra": "7800000001723", "nombre": "Cartucho separador de aceite DSD", "categoria": "Repuestos y Kits de Servicio", "precio": 185500, "costo": 86854, "serie": "NO", "stock": 14}, {"sku": "ANV-RP-007", "barra": "7800000001730", "nombre": "Filtro de aceite compresor", "categoria": "Repuestos y Kits de Servicio", "precio": 235000, "costo": 116088, "serie": "NO", "stock": 5}, {"sku": "ANV-RP-008", "barra": "7800000001747", "nombre": "Kit de mantención 1000 h", "categoria": "Repuestos y Kits de Servicio", "precio": 302500, "costo": 142634, "serie": "NO", "stock": 26}, {"sku": "ANV-RP-009", "barra": "7800000001754", "nombre": "Kit de mantención 3000 h", "categoria": "Repuestos y Kits de Servicio", "precio": 334500, "costo": 159271, "serie": "NO", "stock": 59}, {"sku": "ANV-RP-010", "barra": "7800000001761", "nombre": "Kit de mantención 6000 h", "categoria": "Repuestos y Kits de Servicio", "precio": 398000, "costo": 191593, "serie": "NO", "stock": 57}, {"sku": "ANV-RP-011", "barra": "7800000001778", "nombre": "Kit de mantención 9000 h", "categoria": "Repuestos y Kits de Servicio", "precio": 444500, "costo": 206794, "serie": "NO", "stock": 46}, {"sku": "ANV-RP-012", "barra": "7800000001785", "nombre": "Correa de transmisión Poly-V", "categoria": "Repuestos y Kits de Servicio", "precio": 496000, "costo": 231958, "serie": "NO", "stock": 24}, {"sku": "ANV-RP-013", "barra": "7800000001792", "nombre": "Válvula de admisión", "categoria": "Repuestos y Kits de Servicio", "precio": 545500, "costo": 256927, "serie": "NO", "stock": 8}, {"sku": "ANV-RP-014", "barra": "7800000001808", "nombre": "Kit válvula de admisión", "categoria": "Repuestos y Kits de Servicio", "precio": 529000, "costo": 252591, "serie": "NO", "stock": 28}, {"sku": "ANV-RP-015", "barra": "7800000001815", "nombre": "Válvula de presión mínima", "categoria": "Repuestos y Kits de Servicio", "precio": 627500, "costo": 296710, "serie": "NO", "stock": 29}, {"sku": "ANV-RP-016", "barra": "7800000001822", "nombre": "Válvula de retención", "categoria": "Repuestos y Kits de Servicio", "precio": 666500, "costo": 320212, "serie": "NO", "stock": 12}, {"sku": "ANV-RP-017", "barra": "7800000001839", "nombre": "Válvula termostática", "categoria": "Repuestos y Kits de Servicio", "precio": 695000, "costo": 335644, "serie": "NO", "stock": 40}, {"sku": "ANV-RP-018", "barra": "7800000001846", "nombre": "Termostato de aceite", "categoria": "Repuestos y Kits de Servicio", "precio": 730000, "costo": 356253, "serie": "NO", "stock": 56}, {"sku": "ANV-RP-019", "barra": "7800000001853", "nombre": "Sensor de temperatura PT100", "categoria": "Repuestos y Kits de Servicio", "precio": 749500, "costo": 372008, "serie": "NO", "stock": 58}, {"sku": "ANV-RP-020", "barra": "7800000001860", "nombre": "Sensor de presión", "categoria": "Repuestos y Kits de Servicio", "precio": 861000, "costo": 420535, "serie": "NO", "stock": 0}, {"sku": "ANV-RP-021", "barra": "7800000001877", "nombre": "Transductor de presión", "categoria": "Repuestos y Kits de Servicio", "precio": 938000, "costo": 456386, "serie": "NO", "stock": 24}, {"sku": "ANV-RP-022", "barra": "7800000001884", "nombre": "Manguera flexible de aire", "categoria": "Repuestos y Kits de Servicio", "precio": 940500, "costo": 435910, "serie": "NO", "stock": 35}, {"sku": "ANV-RP-023", "barra": "7800000001891", "nombre": "Acople rápido 1/2\"", "categoria": "Repuestos y Kits de Servicio", "precio": 1030000, "costo": 487684, "serie": "NO", "stock": 36}, {"sku": "ANV-RP-024", "barra": "7800000001907", "nombre": "Acople rápido 3/4\"", "categoria": "Repuestos y Kits de Servicio", "precio": 1030000, "costo": 508165, "serie": "NO", "stock": 41}, {"sku": "ANV-RP-025", "barra": "7800000001914", "nombre": "Regulador de presión", "categoria": "Repuestos y Kits de Servicio", "precio": 1150000, "costo": 543182, "serie": "NO", "stock": 56}, {"sku": "ANV-RP-026", "barra": "7800000001921", "nombre": "Manómetro glicerina 16 bar", "categoria": "Repuestos y Kits de Servicio", "precio": 1140000, "costo": 543190, "serie": "NO", "stock": 32}, {"sku": "ANV-RP-027", "barra": "7800000001938", "nombre": "Enfriador de aceite (radiador)", "categoria": "Repuestos y Kits de Servicio", "precio": 1200000, "costo": 566584, "serie": "NO", "stock": 50}, {"sku": "ANV-RP-028", "barra": "7800000001945", "nombre": "Ventilador de refrigeración", "categoria": "Repuestos y Kits de Servicio", "precio": 1210000, "costo": 577104, "serie": "NO", "stock": 52}, {"sku": "ANV-RP-029", "barra": "7800000001952", "nombre": "Motor eléctrico repuesto", "categoria": "Repuestos y Kits de Servicio", "precio": 1410000, "costo": 686401, "serie": "NO", "stock": 60}, {"sku": "ANV-RP-030", "barra": "7800000001969", "nombre": "Contactor de potencia", "categoria": "Repuestos y Kits de Servicio", "precio": 1460000, "costo": 707276, "serie": "NO", "stock": 21}, {"sku": "ANV-RP-031", "barra": "7800000001976", "nombre": "Relé térmico", "categoria": "Repuestos y Kits de Servicio", "precio": 1400000, "costo": 674577, "serie": "NO", "stock": 29}, {"sku": "ANV-RP-032", "barra": "7800000001983", "nombre": "Módulo NOVA CONTROL repuesto", "categoria": "Repuestos y Kits de Servicio", "precio": 1390000, "costo": 655826, "serie": "NO", "stock": 20}, {"sku": "ANV-RP-033", "barra": "7800000001990", "nombre": "Rodamiento de airend", "categoria": "Repuestos y Kits de Servicio", "precio": 1530000, "costo": 739099, "serie": "NO", "stock": 41}, {"sku": "ANV-RP-034", "barra": "7800000002003", "nombre": "Retén de eje", "categoria": "Repuestos y Kits de Servicio", "precio": 1630000, "costo": 780209, "serie": "NO", "stock": 13}]};
+const K = DATA.kpi;
+let state = {role:null, view:null, year:2025};
+let auditLog = [
+  {t:"2026-07-13 08:41", u:"Jefe de Bodega", a:"insert", d:"Ingreso RL 220455… (aéreo, 3 líneas)"},
+  {t:"2026-07-12 17:22", u:"Administrador", a:"update", d:"Editó precio SKU ANV-CT-018"},
+];
+let charts = {};
+
+/* ---------- helpers ---------- */
+const CLP = n => new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(n);
+const M   = n => '$'+Math.round(n/1e6).toLocaleString('es-CL')+' M';   // millones
+const pct = n => (n*100).toFixed(1)+'%';
+function el(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild;}
+function toast(msg,type){const t=document.getElementById('toast');t.textContent=msg;t.className='on '+(type||'');
+  setTimeout(()=>t.className=t.className.replace('on','').trim(),2200);}
+
+/* ---------- nav / roles ---------- */
+const NAV=[
+ {v:'dashboard',  t:'Dashboard',   i:'📊', roles:['administrador']},
+ {v:'solicitudes',t:'Solicitudes', i:'📄', roles:['administrador','jefe_bodega','ayudante_bodega']},
+ {v:'pistoleo',   t:'Pistoleo',    i:'🔫', roles:['administrador','jefe_bodega','ayudante_bodega']},
+ {v:'inventario', t:'Inventario',  i:'📦', roles:['administrador','jefe_bodega','ayudante_bodega']},
+ {v:'reportes',   t:'Reportes',    i:'📈', roles:['administrador']},
+ {v:'auditoria',  t:'Auditoría',   i:'🕓', roles:['administrador']},
+ {v:'usuarios',   t:'Usuarios',    i:'👥', roles:['administrador']},
+];
+const ROLE_NAME={administrador:'Administrador',jefe_bodega:'Jefe de Bodega',ayudante_bodega:'Ayudante de Bodega'};
+const ROLE_MAIL={administrador:'gerente.logistica@empresademo.cl',jefe_bodega:'jefe.bodega@empresademo.cl',ayudante_bodega:'ayudante.bodega@empresademo.cl'};
+
+function login(role){
+  state.role=role;
+  document.getElementById('login').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('whoRole').textContent=ROLE_NAME[role];
+  document.getElementById('whoMail').textContent=ROLE_MAIL[role];
+  const nav=document.getElementById('nav');nav.innerHTML='';
+  NAV.filter(n=>n.roles.includes(role)).forEach(n=>{
+    nav.appendChild(el(`<button data-v="${n.v}" onclick="go('${n.v}')"><span class="i">${n.i}</span>${n.t}</button>`));
+  });
+  go(role==='administrador'?'dashboard':'pistoleo');
+}
+function logout(){state={role:null,view:null,year:2025};
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('login').classList.remove('hidden');closeDrawer();}
+
+function go(v){
+  state.view=v;
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+  Object.values(charts).forEach(c=>{try{c.destroy()}catch(e){}});charts={};
+  ({dashboard:renderDashboard,solicitudes:renderSolicitudes,pistoleo:renderPistoleo,
+    inventario:renderInventario,reportes:renderReportes,auditoria:renderAuditoria,
+    usuarios:renderUsuarios}[v])();
+}
+function head(title,sub,tools){document.getElementById('pgTitle').textContent=title;
+  document.getElementById('pgSub').textContent=sub;document.getElementById('pgTools').innerHTML=tools||'';}
+
+/* ---------- DASHBOARD ---------- */
+function renderDashboard(){
+  head('Dashboard','Resumen ejecutivo · '+ROLE_NAME[state.role],
+     `<select onchange="state.year=+this.value"><option>2025</option><option>2026</option></select>
+      <button class="btn ghost" onclick="toast('Exportando resumen… (demo)')">Exportar</button>`);
+  const g=K.growth;
+  const v=document.getElementById('view');
+  v.innerHTML=`
+   <div class="alert"><span class="d"></span>
+     <b>${K.ncritico} productos bajo stock mínimo</b>&nbsp;requieren reposición &middot;
+     cumplimiento de despacho (SLA) <b>92%</b> este mes.
+     <button class="link" style="margin-left:auto" onclick="drillStock()">Ver stock crítico →</button></div>
+
+   <div class="kgrid">
+     ${kpiCard('Ventas netas 2025','net2025',M(K.net2025),'Meta anual','+4,8% vs 2024','up')}
+     ${kpiCard('Ventas netas 2026 (YTD)','net2026',M(K.net2026),'al 13-jul','+7,1% vs 2025','up')}
+     ${kpiCard('Proyección cierre 2026','proy',M(K.full2026),'estacional','+'+pct(g).replace('.',',')+' vs 2025','up')}
+     ${kpiCard('Margen bruto','margen',K.margen.toString().replace('.',',')+'%','ponderado','estable','neutral')}
+     ${kpiCard('Devoluciones 2025','devol',M(K.devol2025),'5,0% ventas','se reintegran','neutral')}
+     ${kpiCard('Stock crítico','stock',K.ncritico+' SKU','bajo mínimo','acción requerida','down')}
+   </div>
+
+   <div class="row c2">
+     <div class="panel"><div class="hd"><div><h3>Ventas mensuales: 2025 · 2026 · proyección</h3>
+       <div class="ph">Millones de CLP · líneas continuas = real, punteada = proyección</div></div></div>
+       <canvas id="chLine" height="120"></canvas></div>
+     <div class="panel"><div class="hd"><div><h3>Ventas por área (2025)</h3>
+       <div class="ph">Según prefijo de la RL</div></div></div>
+       <canvas id="chArea" height="150"></canvas></div>
+   </div>
+
+   <div class="row c2b">
+     <div class="panel"><div class="hd"><div><h3>Top 10 productos (2025)</h3>
+       <div class="ph">Por monto de ventas</div></div>
+       <button class="link" onclick="go('reportes')">Ver todos →</button></div>
+       <canvas id="chTop" height="200"></canvas></div>
+     <div class="panel"><div class="hd"><div><h3>Ventas por sucursal (2025)</h3>
+       <div class="ph">Click en una sucursal para ver su detalle</div></div></div>
+       <canvas id="chSuc" height="200"></canvas></div>
+   </div>`;
+  drawLine();drawArea();drawTop();drawSuc();
+}
+function kpiCard(lbl,key,val,chip,delta,dir){
+  return `<div class="kpi" onclick="drill('${key}')">
+    <div class="lbl"><span>${lbl}</span><span class="chip">${chip}</span></div>
+    <div class="val">${val}</div><div class="delta ${dir}">${delta}</div>
+    <div class="bar"></div><div class="drill">detalle ›</div></div>`;
+}
+const YEL='#FFCB05',GRY='#9aa1a9',INK='#3a4048';
+function drawLine(){
+  charts.line=new Chart(chLine,{type:'line',data:{labels:DATA.meses,datasets:[
+    {label:'2025',data:DATA.m2025.map(x=>x/1e6),borderColor:GRY,backgroundColor:GRY,tension:.3,pointRadius:2},
+    {label:'2026 real',data:DATA.preal.map((x,i)=>x?x/1e6:null),borderColor:'#22262b',backgroundColor:'#22262b',tension:.3,pointRadius:2},
+    {label:'2026 proyección',data:DATA.meses.map((_,i)=>{let r=DATA.preal[i],p=DATA.pproj[i];return (p? (r? (r+p):p):null)/1e6||null;}),
+      borderColor:YEL,backgroundColor:YEL,borderDash:[6,4],tension:.3,pointRadius:2},
+  ]},options:lineOpts()});
+}
+function lineOpts(){return {responsive:true,plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:11}}}},
+  scales:{y:{ticks:{callback:v=>v.toLocaleString('es-CL')},grid:{color:'#eef1f4'}},x:{grid:{display:false}}}};}
+function drawArea(){
+  charts.area=new Chart(chArea,{type:'doughnut',data:{labels:DATA.por_area.map(a=>a.area),
+    datasets:[{data:DATA.por_area.map(a=>a.monto/1e6),backgroundColor:['#FFCB05','#3a4048','#9aa1a9','#c9ced4']}]},
+    options:{plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:10.5}}}}}});
+}
+function drawTop(){
+  charts.top=new Chart(chTop,{type:'bar',data:{labels:DATA.top.map(t=>t.sku),
+    datasets:[{data:DATA.top.map(t=>t.monto/1e6),backgroundColor:YEL,borderColor:'#e6b400',borderWidth:1}]},
+    options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{
+      title:it=>DATA.top[it[0].dataIndex].nombre,label:it=>'$'+Math.round(it.raw).toLocaleString('es-CL')+' M'}}},
+    scales:{x:{ticks:{callback:v=>v.toLocaleString('es-CL')},grid:{color:'#eef1f4'}},y:{grid:{display:false}}}}});
+}
+function drawSuc(){
+  charts.suc=new Chart(chSuc,{type:'bar',data:{labels:DATA.por_suc.map(s=>s.nombre),
+    datasets:[{data:DATA.por_suc.map(s=>s.monto/1e6),backgroundColor:'#3a4048'}]},
+    options:{indexAxis:'y',onClick:(e,els)=>{if(els.length)drillSuc(els[0].index);},
+    plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>v.toLocaleString('es-CL')},grid:{color:'#eef1f4'}},y:{grid:{display:false}}}}});
+}
+
+/* ---------- DRILL-DOWNS ---------- */
+function openDrawer(title,html){document.getElementById('drTitle').textContent=title;
+  document.getElementById('drBody').innerHTML=html;
+  document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('on');}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('on');}
+function monthTable(arr,label){let rows=arr.map((x,i)=>`<tr><td>${DATA.meses[i]}</td><td class="num">${x?M(x):'—'}</td></tr>`).join('');
+  return `<table><thead><tr><th>Mes</th><th class="num">${label}</th></tr></thead><tbody>${rows}</tbody></table>`;}
+function drill(key){
+  if(key==='net2025')openDrawer('Ventas netas 2025 · por mes',monthTable(DATA.m2025,'Neto CLP'));
+  else if(key==='net2026')openDrawer('Ventas 2026 (YTD) · por mes',monthTable(DATA.m2026,'Neto CLP'));
+  else if(key==='proy')openDrawer('Proyección 2026 · por mes',
+     `<p class="muted" style="font-size:12.5px;margin-bottom:10px">Real ene–jul + proyección estacional ago–dic. Cierre estimado <b>${M(K.full2026)}</b>.</p>`+
+     monthTable(DATA.meses.map((_,i)=>(DATA.preal[i]||0)+(DATA.pproj[i]||0)),'Total CLP'));
+  else if(key==='margen')drillMargen();
+  else if(key==='devol')drillDevol();
+  else if(key==='stock')drillStock();
+}
+function drillMargen(){let rows=DATA.margen_cat.map(c=>`<tr><td>${c.categoria}</td><td class="num">${M(c.ventas)}</td>
+   <td class="num">${c.margen_pct.toString().replace('.',',')}%</td></tr>`).join('');
+  openDrawer('Margen bruto por categoría (2025)',
+   `<table><thead><tr><th>Categoría</th><th class="num">Ventas</th><th class="num">Margen</th></tr></thead><tbody>${rows}</tbody></table>`);}
+function drillDevol(){let rows=DATA.devol_suc.map(d=>`<tr><td>${d.nombre}</td><td class="num">${M(d.monto)}</td></tr>`).join('');
+  openDrawer('Devoluciones 2025 · por sucursal',
+   `<p class="muted" style="font-size:12.5px;margin-bottom:10px">Las devoluciones se restan del total y se reintegran al reenviar el producto.</p>
+    <table><thead><tr><th>Sucursal</th><th class="num">Devoluciones</th></tr></thead><tbody>${rows}</tbody></table>`);}
+function drillStock(){let rows=DATA.critico.map(c=>`<tr><td>${c.sku}</td><td>${c.nombre}</td>
+   <td class="num" style="color:#dc2626;font-weight:700">${c.stock}</td><td class="num">${c.minimo}</td></tr>`).join('');
+  openDrawer('Stock crítico · bajo mínimo',
+   `<table><thead><tr><th>SKU</th><th>Producto</th><th class="num">Stock</th><th class="num">Mín</th></tr></thead><tbody>${rows}</tbody></table>
+    <button class="btn y" style="margin-top:14px" onclick="toast('Orden de compra sugerida generada (demo)','ok')">Generar orden de compra sugerida</button>`);}
+function drillSuc(i){const s=DATA.por_suc[i];
+  openDrawer('Sucursal · '+s.nombre,`<div class="kpi" style="cursor:default"><div class="lbl"><span>Ventas 2025</span></div>
+   <div class="val">${M(s.monto)}</div><div class="delta neutral">${pct(s.monto/K.gross2025)} del total bruto</div></div>
+   <p class="muted" style="font-size:12.5px;margin-top:12px">Detalle por producto y área disponible en el módulo de Reportes.</p>`);}
+
+/* ---------- SOLICITUDES ---------- */
+function renderSolicitudes(){
+  head('Solicitudes (RL)','Pedidos al área de logística',
+    `<button class="btn y" onclick="toast('Nueva RL — usa el módulo Pistoleo para ingresar','')">+ Nueva RL</button>`);
+  let rows=DATA.rls.map(r=>`<tr onclick="drillRL('${r.rl}')" style="cursor:pointer">
+     <td style="font-variant-numeric:tabular-nums">${r.rl}</td><td>${r.area}</td>
+     <td><span class="badge b-${r.estado}">${r.estado}</span></td>
+     <td><span class="badge b-${r.prioridad}">${r.prioridad}</span></td>
+     <td>${r.sucursal}</td><td class="num">${r.lineas}</td><td class="num">${M(r.monto)}</td><td>${r.fecha}</td></tr>`).join('');
+  document.getElementById('view').innerHTML=`<div class="panel">
+   <div class="toolsrow"><input type="text" placeholder="Buscar RL…" oninput="filterRows(this,'#tRL')" style="min-width:260px">
+     <select onchange="filterSel(this,'#tRL',2)"><option value="">Todos los estados</option>
+       <option>pendiente</option><option>en_picking</option><option>preparado</option><option>despachado</option><option>entregado</option><option>cerrado</option></select></div>
+   <table id="tRL"><thead><tr><th>Código RL</th><th>Área</th><th>Estado</th><th>Prioridad</th><th>Sucursal</th><th class="num">Líneas</th><th class="num">Monto</th><th>Fecha</th></tr></thead>
+   <tbody>${rows}</tbody></table></div>`;
+}
+function drillRL(rl){const r=DATA.rls.find(x=>x.rl===rl);
+  let lines='';for(let i=0;i<r.lineas;i++){const p=DATA.catalogo[Math.floor(Math.random()*DATA.catalogo.length)];
+    lines+=`<tr><td>${p.sku}</td><td>${p.nombre}</td><td class="num">${1+Math.floor(Math.random()*3)}</td></tr>`;}
+  openDrawer('RL '+rl,`<div class="rlinfo"><span class="pill">Área<b>${r.area}</b></span>
+    <span class="pill">Estado<b>${r.estado}</b></span><span class="pill">Prioridad<b>${r.prioridad}</b></span>
+    <span class="pill">Sucursal<b>${r.sucursal}</b></span></div>
+    <table style="margin-top:14px"><thead><tr><th>SKU</th><th>Producto</th><th class="num">Cant</th></tr></thead><tbody>${lines}</tbody></table>`);}
+
+/* ---------- PISTOLEO ---------- */
+const PREF={'140':'Venta directa · Sucursal central','180':'Agentes de venta · regiones',
+  '200':'Devolución','220':'Aéreo · prioridad de salida (LIFO)','240':'Mantención interna'};
+let scan={rl:null,area:null,lines:[]};
+function renderPistoleo(){
+  head('Pistoleo','Escaneo de RL y productos','');
+  document.getElementById('view').innerHTML=`
+   <div class="scanwrap">
+    <div class="scanbox" id="rlBox"><h3>1 · Escanear solicitud (RL)</h3>
+      <div class="ph muted" style="font-size:12px;margin:4px 0 6px">El prefijo (3 dígitos) define el área automáticamente.</div>
+      <div class="scaninput"><input type="text" id="rlInput" placeholder="Escanea o escribe el código RL (15 dígitos)"
+        onkeydown="if(event.key==='Enter')scanRL()"><button class="btn y" onclick="scanRL()">Escanear</button></div>
+      <div class="samples">${Object.keys(PREF).map(p=>`<button onclick="document.getElementById('rlInput').value='${p}${randDigits(12)}';scanRL()">${p}…</button>`).join('')}</div>
+      <div id="rlShown"></div></div>
+    <div class="scanbox" id="prodBox"><h3>2 · Escanear productos</h3>
+      <div class="ph muted" style="font-size:12px;margin:4px 0 6px">Escanea el SKU o el código de barra de cada producto de la RL.</div>
+      <div class="scaninput"><input type="text" id="prodInput" placeholder="SKU (ANV-…) o código de barra" onkeydown="if(event.key==='Enter')scanProd()"><button class="btn y" onclick="scanProd()">Añadir</button></div>
+      <div class="samples" id="prodSamples"></div>
+      <div id="lineWrap"></div></div>
+   </div>`;
+  renderScan();
+}
+function randDigits(n){let s='';for(let i=0;i<n;i++)s+=Math.floor(Math.random()*10);return s;}
+function scanRL(){const c=document.getElementById('rlInput').value.trim();
+  if(c.length<3){toast('Código RL inválido','err');return;}
+  const pref=c.slice(0,3);if(!PREF[pref]){toast('Prefijo '+pref+' no reconocido','err');return;}
+  scan={rl:c,area:PREF[pref],pref:pref,lines:[]};document.getElementById('rlBox').classList.add('active');renderScan();
+  const s=DATA.catalogo.slice(0,6).map(p=>`<button onclick="addLine('${p.sku}')">${p.sku}</button>`).join('');
+  document.getElementById('prodSamples').innerHTML='<span class="muted" style="font-size:11px;align-self:center">Muestras:</span>'+s;}
+function scanProd(){if(!scan.rl){toast('Primero escanea la RL','err');return;}
+  const q=document.getElementById('prodInput').value.trim().toUpperCase();
+  const p=DATA.catalogo.find(x=>x.sku.toUpperCase()===q||x.barra===q);
+  if(!p){toast('Producto no encontrado','err');return;}addLine(p.sku);document.getElementById('prodInput').value='';}
+function addLine(sku){if(!scan.rl){toast('Primero escanea la RL','err');return;}
+  const p=DATA.catalogo.find(x=>x.sku===sku);const ex=scan.lines.find(l=>l.sku===sku);
+  if(ex)ex.qty++;else scan.lines.push({sku:p.sku,nombre:p.nombre,precio:p.precio,qty:1});
+  renderScan();}
+function renderScan(){
+  const rl=document.getElementById('rlShown');
+  if(scan.rl){rl.innerHTML=`<div class="rlinfo"><span class="pill">RL<b>${scan.rl}</b></span>
+     <span class="pill">Prefijo<b>${scan.pref}</b></span><span class="pill">Área<b>${scan.area}</b></span></div>`;}
+  else rl.innerHTML='';
+  const w=document.getElementById('lineWrap');if(!w)return;
+  if(!scan.lines.length){w.innerHTML='<p class="muted" style="font-size:12.5px;margin-top:10px">Sin productos escaneados aún.</p>';return;}
+  let tot=0;const rows=scan.lines.map((l,i)=>{const sub=l.precio*l.qty;tot+=sub;
+    return `<tr><td>${l.sku}</td><td>${l.nombre}</td><td class="num">${l.qty}</td><td class="num">${CLP(sub)}</td>
+      <td><button class="iconbtn del" onclick="scan.lines.splice(${i},1);renderScan()">✕</button></td></tr>`;}).join('');
+  w.innerHTML=`<table style="margin-top:10px"><thead><tr><th>SKU</th><th>Producto</th><th class="num">Cant</th><th class="num">Subtotal</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="tot"><span>${scan.lines.length} líneas · total</span><span class="v">${CLP(tot)}</span></div>
+    <button class="btn y" style="width:100%;margin-top:12px" onclick="registrar()">Registrar ingreso</button>`;
+}
+function registrar(){if(!scan.lines.length)return;
+  auditLog.unshift({t:new Date().toISOString().slice(0,16).replace('T',' '),u:ROLE_NAME[state.role],a:'insert',
+    d:'Ingreso RL '+scan.rl+' ('+scan.area+', '+scan.lines.length+' líneas)'});
+  toast('Ingreso registrado y auditado ✓','ok');scan={rl:null,area:null,lines:[]};
+  document.getElementById('rlBox').classList.remove('active');document.getElementById('rlInput').value='';
+  document.getElementById('prodSamples').innerHTML='';renderScan();}
+
+/* ---------- INVENTARIO ---------- */
+let inv=null;
+function renderInventario(){
+  if(!inv)inv=DATA.catalogo.map(p=>({...p}));
+  head('Inventario','Catálogo de productos · CRUD',
+    state.role!=='ayudante_bodega'?`<button class="btn y" onclick="toast('Formulario de nuevo producto (demo)')">+ Producto</button>`:'');
+  document.getElementById('view').innerHTML=`<div class="panel">
+   <div class="toolsrow"><input type="text" id="invSearch" placeholder="Buscar por SKU o nombre…" oninput="drawInv()" style="min-width:280px">
+     <select id="invCat" onchange="drawInv()"><option value="">Todas las categorías</option>
+       ${[...new Set(inv.map(p=>p.categoria))].map(c=>`<option>${c}</option>`).join('')}</select>
+     <span class="muted" id="invCount" style="align-self:center"></span></div>
+   <div id="invTbl"></div></div>`;
+  drawInv();
+}
+function drawInv(){
+  const q=(document.getElementById('invSearch').value||'').toLowerCase();
+  const cat=document.getElementById('invCat').value;
+  let rows=inv.filter(p=>!p.deleted && (p.sku.toLowerCase().includes(q)||p.nombre.toLowerCase().includes(q)) && (!cat||p.categoria===cat));
+  document.getElementById('invCount').textContent=rows.length+' de '+inv.filter(p=>!p.deleted).length+' productos';
+  const canEdit=state.role!=='ayudante_bodega';
+  let body=rows.slice(0,60).map(p=>{const i=inv.indexOf(p);const low=p.stock<5;
+    return `<tr><td>${p.sku}</td><td>${p.nombre}</td><td>${p.categoria}</td>
+     <td class="num">${CLP(p.precio)}</td><td class="num" style="${low?'color:#dc2626;font-weight:700':''}">${p.stock}</td>
+     <td>${canEdit?`<button class="iconbtn" onclick="editProd(${i})">Editar</button>
+        <button class="iconbtn del" onclick="delProd(${i})">Eliminar</button>`:'<span class="muted" style="font-size:11px">solo lectura</span>'}</td></tr>`;}).join('');
+  document.getElementById('invTbl').innerHTML=`<table><thead><tr><th>SKU</th><th>Producto</th><th>Categoría</th><th class="num">Precio</th><th class="num">Stock</th><th>Acciones</th></tr></thead><tbody>${body}</tbody></table>
+   ${rows.length>60?'<p class="muted" style="margin-top:10px;font-size:12px">Mostrando 60 de '+rows.length+'. Afina la búsqueda.</p>':''}`;
+}
+function editProd(i){const p=inv[i];modal(`<h3>Editar producto</h3><p>${p.sku} · ${p.nombre}</p>
+   <div class="mfield"><label>Precio venta (CLP)</label><input type="text" id="edP" value="${p.precio}"></div>
+   <div class="mfield"><label>Stock (Casa Matriz)</label><input type="text" id="edS" value="${p.stock}"></div>
+   <div class="mact"><button class="btn ghost" onclick="closeModal()">Cancelar</button>
+     <button class="btn y" onclick="saveProd(${i})">Guardar</button></div>`);}
+function saveProd(i){const p=inv[i];const np=+document.getElementById('edP').value,ns=+document.getElementById('edS').value;
+  auditLog.unshift({t:now(),u:ROLE_NAME[state.role],a:'update',d:`Editó ${p.sku}: precio ${p.precio}→${np}, stock ${p.stock}→${ns}`});
+  p.precio=np;p.stock=ns;closeModal();drawInv();toast('Cambios guardados y auditados ✓','ok');}
+function delProd(i){const p=inv[i];
+  if(state.role==='ayudante_bodega'){toast('Tu rol no puede eliminar productos','err');return;}
+  modal(`<h3>Eliminar producto</h3><p>Vas a eliminar <b>${p.sku} · ${p.nombre}</b>.</p>
+   <div class="warnbox">⚠️ Esta acción requiere reconfirmación. El registro <b>no se borra físicamente</b>: pasa a la papelera y queda en el archivo de auditoría por si necesitas recuperarlo.</div>
+   <div class="mact"><button class="btn ghost" onclick="closeModal()">Cancelar</button>
+     <button class="btn danger" onclick="confirmDel(${i})">Sí, enviar a papelera</button></div>`);}
+function confirmDel(i){const p=inv[i];p.deleted=true;
+  auditLog.unshift({t:now(),u:ROLE_NAME[state.role],a:'delete',d:`Envió a papelera ${p.sku} · ${p.nombre}`});
+  closeModal();drawInv();toast('Producto enviado a papelera (auditado)','ok');}
+
+/* ---------- REPORTES ---------- */
+function renderReportes(){
+  head('Reportes','Exportables y detalle',
+    `<button class="btn ghost" onclick="toast('Generando Excel… (demo)')">Excel</button>
+     <button class="btn ghost" onclick="toast('Generando PDF… (demo)')">PDF</button>`);
+  let rows=DATA.top.map((t,i)=>`<tr><td>${i+1}</td><td>${t.sku}</td><td>${t.nombre}</td><td>${t.cat}</td>
+     <td class="num">${t.unidades.toLocaleString('es-CL')}</td><td class="num">${M(t.monto)}</td></tr>`).join('');
+  document.getElementById('view').innerHTML=`
+   <div class="row c2b">
+     <div class="panel"><h3>Comparativo anual</h3><div class="ph">Neto CLP</div>
+       <table><tbody>
+        <tr><td>Ventas netas 2025</td><td class="num">${M(K.net2025)}</td></tr>
+        <tr><td>Ventas netas 2026 (YTD 13-jul)</td><td class="num">${M(K.net2026)}</td></tr>
+        <tr><td>Proyección cierre 2026</td><td class="num"><b>${M(K.full2026)}</b></td></tr>
+        <tr><td>Crecimiento proyectado</td><td class="num" style="color:#16a34a;font-weight:700">+${pct(K.growth).replace('.',',')}</td></tr>
+        <tr><td>Margen bruto ponderado</td><td class="num">${K.margen.toString().replace('.',',')}%</td></tr>
+       </tbody></table></div>
+     <div class="panel"><h3>Margen por categoría</h3><div class="ph">2025</div>
+       <table><thead><tr><th>Categoría</th><th class="num">Ventas</th><th class="num">Margen</th></tr></thead><tbody>
+       ${DATA.margen_cat.slice(0,8).map(c=>`<tr><td>${c.categoria}</td><td class="num">${M(c.ventas)}</td><td class="num">${c.margen_pct.toString().replace('.',',')}%</td></tr>`).join('')}
+       </tbody></table></div>
+   </div>
+   <div class="panel"><h3>Top 10 productos 2025</h3>
+     <table><thead><tr><th>#</th><th>SKU</th><th>Producto</th><th>Categoría</th><th class="num">Unidades</th><th class="num">Ventas</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+/* ---------- AUDITORÍA ---------- */
+function renderAuditoria(){
+  head('Auditoría','Bitácora de movimientos · quién, qué y cuándo','');
+  drawAudit();
+}
+function drawAudit(){let rows=auditLog.map(l=>`<tr><td>${l.t}</td><td>${l.u}</td>
+   <td><span class="badge ${l.a==='delete'?'b-urgente':l.a==='update'?'b-en_picking':'b-entregado'}">${l.a}</span></td>
+   <td>${l.d}</td></tr>`).join('');
+  document.getElementById('view').innerHTML=`<div class="panel">
+   <div class="ph">Cada creación, edición y borrado queda registrado con usuario, fecha y hora. Los borrados guardan copia en la papelera.</div>
+   <table><thead><tr><th>Fecha/hora</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+/* ---------- USUARIOS ---------- */
+function renderUsuarios(){
+  head('Usuarios','Roles y accesos','');
+  const us=[['Gerente de Logística','administrador','gerente.logistica@empresademo.cl','Acceso total'],
+    ['Jefe de Bodega','jefe_bodega','jefe.bodega@empresademo.cl','Pistoleo, RL, inventario'],
+    ['Ayudante de Bodega','ayudante_bodega','ayudante.bodega@empresademo.cl','Pistoleo e ingreso (sin editar precios)']];
+  document.getElementById('view').innerHTML=`<div class="panel"><table>
+   <thead><tr><th>Nombre</th><th>Rol</th><th>Email</th><th>Alcance</th><th>Estado</th></tr></thead><tbody>
+   ${us.map(u=>`<tr><td>${u[0]}</td><td><span class="badge b-en_picking">${u[1]}</span></td><td>${u[2]}</td><td>${u[3]}</td><td><span class="badge b-entregado">activo</span></td></tr>`).join('')}
+   </tbody></table></div>`;
+}
+
+/* ---------- MODAL / util ---------- */
+function modal(html){document.getElementById('mbox').innerHTML=html;document.getElementById('modal').classList.add('on');}
+function closeModal(){document.getElementById('modal').classList.remove('on');}
+function now(){return new Date().toISOString().slice(0,16).replace('T',' ');}
+function filterRows(inp,sel){const q=inp.value.toLowerCase();document.querySelectorAll(sel+' tbody tr').forEach(tr=>{
+  tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none';});}
+function filterSel(s,sel,col){const v=s.value.toLowerCase();document.querySelectorAll(sel+' tbody tr').forEach(tr=>{
+  const c=tr.children[col];tr.style.display=(!v||c.textContent.toLowerCase().includes(v))?'':'none';});}
+</script>
+</body>
+</html>

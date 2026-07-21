@@ -1,0 +1,401 @@
+anio,sku,nombre,categoria,unidades,monto_clp
+2025,ANV-CT-001,Compresor de tornillo AIRNOVA E9-3,Compresores de Tornillo,117,358020000
+2025,ANV-CT-002,Compresor de tornillo AIRNOVA E9-4,Compresores de Tornillo,31,154380000
+2025,ANV-CT-003,Compresor de tornillo AIRNOVA E9-6,Compresores de Tornillo,30,240300000
+2025,ANV-CT-004,Compresor de tornillo AIRNOVA E8-8,Compresores de Tornillo,12,133920000
+2025,ANV-CT-005,Compresor de tornillo AIRNOVA E8-10,Compresores de Tornillo,12,160920000
+2025,ANV-CT-006,Compresor de tornillo AIRNOVA E8-13,Compresores de Tornillo,19,303810000
+2025,ANV-CT-007,Compresor de tornillo AIRNOVA E8-15,Compresores de Tornillo,7,129570000
+2025,ANV-CT-008,Compresor de tornillo AIRNOVA E7-22,Compresores de Tornillo,23,542110000
+2025,ANV-CT-009,Compresor de tornillo AIRNOVA E7-25,Compresores de Tornillo,13,330070000
+2025,ANV-CT-010,Compresor de tornillo AIRNOVA E7-26,Compresores de Tornillo,14,435540000
+2025,ANV-CT-011,Compresor de tornillo AIRNOVA B1-28,Compresores de Tornillo,7,242900000
+2025,ANV-CT-012,Compresor de tornillo AIRNOVA B1-34,Compresores de Tornillo,5,179800000
+2025,ANV-CT-013,Compresor de tornillo AIRNOVA B1-40,Compresores de Tornillo,5,214550000
+2025,ANV-CT-014,Compresor de tornillo AIRNOVA A9-40,Compresores de Tornillo,3,124290000
+2025,ANV-CT-015,Compresor de tornillo AIRNOVA A9-50,Compresores de Tornillo,4,199560000
+2025,ANV-CT-016,Compresor de tornillo AIRNOVA A9-60,Compresores de Tornillo,6,320760000
+2025,ANV-CT-017,Compresor de tornillo AIRNOVA B3-65,Compresores de Tornillo,2,110500000
+2025,ANV-CT-018,Compresor de tornillo AIRNOVA B3-75,Compresores de Tornillo,5,288650000
+2025,ANV-CT-019,Compresor de tornillo AIRNOVA B3-83,Compresores de Tornillo,8,523120000
+2025,ANV-CT-020,Compresor de tornillo AIRNOVA B9-85,Compresores de Tornillo,3,209070000
+2025,ANV-CT-021,Compresor de tornillo AIRNOVA B9-105,Compresores de Tornillo,1,72190000
+2025,ANV-CT-022,Compresor de tornillo AIRNOVA B9-125,Compresores de Tornillo,4,284920000
+2025,ANV-CT-023,Compresor de tornillo AIRNOVA C1-140,Compresores de Tornillo,4,293480000
+2025,ANV-CT-024,Compresor de tornillo AIRNOVA C1-165,Compresores de Tornillo,6,463860000
+2025,ANV-CT-025,Compresor de tornillo AIRNOVA C6-175,Compresores de Tornillo,3,262440000
+2025,ANV-CT-026,Compresor de tornillo AIRNOVA C6-205,Compresores de Tornillo,3,264570000
+2025,ANV-CT-027,Compresor de tornillo AIRNOVA C6-240,Compresores de Tornillo,2,181540000
+2025,ANV-CT-028,Compresor de tornillo AIRNOVA C7-305,Compresores de Tornillo,2,199780000
+2025,ANV-CT-029,Compresor de tornillo AIRNOVA D1-350,Compresores de Tornillo,1,97220000
+2025,ANV-CT-030,Compresor de tornillo AIRNOVA D1-445,Compresores de Tornillo,2,201980000
+2025,ANV-CT-031,Compresor de tornillo AIRNOVA D4-475,Compresores de Tornillo,1,117630000
+2025,ANV-CT-032,Compresor de tornillo AIRNOVA D4-575,Compresores de Tornillo,2,230220000
+2025,ANV-CT-033,Compresor de tornillo AIRNOVA D7-660,Compresores de Tornillo,2,248020000
+2025,ANV-CT-034,Compresor de tornillo AIRNOVA D7-782,Compresores de Tornillo,2,235680000
+2025,ANV-CT-035,Compresor de tornillo AIRNOVA D7-855,Compresores de Tornillo,2,246780000
+2025,ANV-CT-036,Compresor de tornillo AIRNOVA A9-50SFC,Compresores de Tornillo,2,251120000
+2025,ANV-CT-037,Compresor de tornillo AIRNOVA B3-75SFC,Compresores de Tornillo,2,284360000
+2025,ANV-CT-038,Compresor de tornillo AIRNOVA B9-105SFC,Compresores de Tornillo,1,142320000
+2025,ANV-CT-039,Compresor de tornillo AIRNOVA C6-205SFC,Compresores de Tornillo,2,303720000
+2025,ANV-CT-040,Compresor de tornillo AIRNOVA D4-575SFC,Compresores de Tornillo,1,142930000
+2025,ANV-CT-041,Compresor de tornillo AIRNOVA E8-10T,Compresores de Tornillo,1,153380000
+2025,ANV-CT-042,Compresor de tornillo AIRNOVA E7-22T,Compresores de Tornillo,2,316440000
+2025,ANV-CT-043,Compresor de tornillo AIRNOVA B1-34T,Compresores de Tornillo,2,316820000
+2025,ANV-CT-044,Compresor de tornillo AIRNOVA A9-50T,Compresores de Tornillo,1,176490000
+2025,ANV-CP-001,Compresor de pistón AIRNOVA E5-250/24W,Compresores de Pistón,105,89092500
+2025,ANV-CP-002,Compresor de pistón AIRNOVA E5-350/40W,Compresores de Pistón,60,101400000
+2025,ANV-CP-003,Compresor de pistón AIRNOVA E5-450/90D,Compresores de Pistón,157,469430000
+2025,ANV-CP-004,Compresor de pistón AIRNOVA E5-660/90D,Compresores de Pistón,49,185710000
+2025,ANV-CP-005,Compresor de pistón AIRNOVA D2-EPC340,Compresores de Pistón,28,157640000
+2025,ANV-CP-006,Compresor de pistón AIRNOVA D2-EPC440,Compresores de Pistón,6,41880000
+2025,ANV-CP-007,Compresor de pistón AIRNOVA D2-EPC550-100,Compresores de Pistón,17,124610000
+2025,ANV-CP-008,Compresor de pistón AIRNOVA D2-EPC750-350,Compresores de Pistón,12,113400000
+2025,ANV-CP-009,Compresor de pistón AIRNOVA D9-230,Compresores de Pistón,11,112750000
+2025,ANV-CP-010,Compresor de pistón AIRNOVA D9-420,Compresores de Pistón,15,170250000
+2025,ANV-CM-001,Compresor portátil AIRNOVA E2-M13,Compresores Portátiles,33,459030000
+2025,ANV-CM-002,Compresor portátil AIRNOVA E2-M17,Compresores Portátiles,13,249600000
+2025,ANV-CM-003,Compresor portátil AIRNOVA E2-M27,Compresores Portátiles,28,655480000
+2025,ANV-CM-004,Compresor portátil AIRNOVA E2-M31,Compresores Portátiles,4,122720000
+2025,ANV-CM-005,Compresor portátil AIRNOVA E2-M50,Compresores Portátiles,9,305100000
+2025,ANV-CM-006,Compresor portátil AIRNOVA E2-M57,Compresores Portátiles,5,208100000
+2025,ANV-CM-007,Compresor portátil AIRNOVA E2-M59,Compresores Portátiles,5,245150000
+2025,ANV-CM-008,Compresor portátil AIRNOVA E2-M82,Compresores Portátiles,3,167520000
+2025,ANV-CM-009,Compresor portátil AIRNOVA E2-M100,Compresores Portátiles,4,224520000
+2025,ANV-CM-010,Compresor portátil AIRNOVA E2-M114,Compresores Portátiles,4,250240000
+2025,ANV-CM-011,Compresor portátil AIRNOVA E2-M125,Compresores Portátiles,4,311280000
+2025,ANV-CM-012,Compresor portátil AIRNOVA E2-M171,Compresores Portátiles,4,314640000
+2025,ANV-CM-013,Compresor portátil AIRNOVA E2-M235,Compresores Portátiles,2,185060000
+2025,ANV-CM-014,Compresor portátil AIRNOVA E2-M255,Compresores Portátiles,2,178980000
+2025,ANV-SF-001,Secador frigorífico AIRNOVA E6-TA5,Secadores Frigoríficos,124,209560000
+2025,ANV-SF-002,Secador frigorífico AIRNOVA E6-TA8,Secadores Frigoríficos,56,171920000
+2025,ANV-SF-003,Secador frigorífico AIRNOVA E6-TA11,Secadores Frigoríficos,9,39330000
+2025,ANV-SF-004,Secador frigorífico AIRNOVA E6-TB19,Secadores Frigoríficos,31,177320000
+2025,ANV-SF-005,Secador frigorífico AIRNOVA E6-TB26,Secadores Frigoríficos,39,290550000
+2025,ANV-SF-006,Secador frigorífico AIRNOVA E6-TC36,Secadores Frigoríficos,15,138900000
+2025,ANV-SF-007,Secador frigorífico AIRNOVA E6-TC44,Secadores Frigoríficos,28,293440000
+2025,ANV-SF-008,Secador frigorífico AIRNOVA E6-TD61,Secadores Frigoríficos,8,108720000
+2025,ANV-SF-009,Secador frigorífico AIRNOVA E6-TE91,Secadores Frigoríficos,7,100730000
+2025,ANV-SF-010,Secador frigorífico AIRNOVA E6-TF174,Secadores Frigoríficos,10,154900000
+2025,ANV-SF-011,Secador frigorífico AIRNOVA E6-TF230,Secadores Frigoríficos,12,213840000
+2025,ANV-SF-012,Secador frigorífico AIRNOVA E6-TG340,Secadores Frigoríficos,12,232560000
+2025,ANV-SF-013,Secador frigorífico AIRNOVA E6-TG420,Secadores Frigoríficos,12,248880000
+2025,ANV-SF-014,Secador frigorífico AIRNOVA E6-TG520,Secadores Frigoríficos,11,254210000
+2025,ANV-SF-015,Secador frigorífico AIRNOVA E6-TG730,Secadores Frigoríficos,7,191170000
+2025,ANV-SA-001,Secador por adsorción AIRNOVA C4-12,Secadores por Adsorción,19,64030000
+2025,ANV-SA-002,Secador por adsorción AIRNOVA C4-17,Secadores por Adsorción,43,238650000
+2025,ANV-SA-003,Secador por adsorción AIRNOVA C4-25,Secadores por Adsorción,33,299640000
+2025,ANV-SA-004,Secador por adsorción AIRNOVA C4-33,Secadores por Adsorción,8,92080000
+2025,ANV-SA-005,Secador por adsorción AIRNOVA C4-46,Secadores por Adsorción,20,307000000
+2025,ANV-SA-006,Secador por adsorción AIRNOVA D8-40,Secadores por Adsorción,12,203760000
+2025,ANV-SA-007,Secador por adsorción AIRNOVA D8-70,Secadores por Adsorción,5,105750000
+2025,ANV-SA-008,Secador por adsorción AIRNOVA D8-110,Secadores por Adsorción,3,76920000
+2025,ANV-SA-009,Secador por adsorción AIRNOVA E1-240,Secadores por Adsorción,4,121240000
+2025,ANV-SA-010,Secador por adsorción AIRNOVA F2-250,Secadores por Adsorción,2,63120000
+2025,ANV-SO-001,Soplador AIRNOVA E4-11,Sopladores,14,80920000
+2025,ANV-SO-002,Soplador AIRNOVA E4-21,Sopladores,19,168150000
+2025,ANV-SO-003,Soplador AIRNOVA E4-31,Sopladores,21,287280000
+2025,ANV-SO-004,Soplador AIRNOVA E4-42,Sopladores,13,235560000
+2025,ANV-SO-005,Soplador AIRNOVA E4-51,Sopladores,13,309270000
+2025,ANV-SO-006,Soplador AIRNOVA E4-61,Sopladores,7,207130000
+2025,ANV-SO-007,Soplador AIRNOVA E4-71,Sopladores,4,149600000
+2025,ANV-SO-008,Soplador AIRNOVA B7-100,Sopladores,4,173360000
+2025,ANV-SO-009,Soplador AIRNOVA B7-200,Sopladores,4,195120000
+2025,ANV-SO-010,Soplador AIRNOVA B7-300,Sopladores,6,314100000
+2025,ANV-SO-011,Soplador AIRNOVA B5-121,Sopladores,4,230800000
+2025,ANV-SO-012,Soplador AIRNOVA C3-221,Sopladores,3,190650000
+2025,ANV-SO-013,Soplador AIRNOVA C9-410,Sopladores,2,137100000
+2025,ANV-SO-014,Soplador AIRNOVA D3-620,Sopladores,1,76690000
+2025,ANV-SO-015,Soplador AIRNOVA D3-720,Sopladores,3,266700000
+2025,ANV-SO-016,Soplador AIRNOVA D6-1600,Sopladores,2,181400000
+2025,ANV-FT-001,Filtro KE 34 KB,Filtros y Tratamiento de Aire,858,147147000
+2025,ANV-FT-002,Filtro KE 34 KC,Filtros y Tratamiento de Aire,549,163053000
+2025,ANV-FT-003,Filtro KE 68 KB,Filtros y Tratamiento de Aire,122,48922000
+2025,ANV-FT-004,Filtro KE 68 KC,Filtros y Tratamiento de Aire,102,50592000
+2025,ANV-FT-005,Filtro KE 91 KD,Filtros y Tratamiento de Aire,59,39294000
+2025,ANV-FT-006,Filtro KE 142 KE,Filtros y Tratamiento de Aire,131,100739000
+2025,ANV-FT-007,Filtro KE 201 KOR,Filtros y Tratamiento de Aire,53,47594000
+2025,ANV-FT-008,Filtro KE 251 KOX,Filtros y Tratamiento de Aire,57,63840000
+2025,ANV-FT-009,Filtro KE 351 KOC,Filtros y Tratamiento de Aire,90,108900000
+2025,ANV-FT-010,Filtro KE 451 KB,Filtros y Tratamiento de Aire,40,59600000
+2025,ANV-FT-011,Prefiltro KA 68,Filtros y Tratamiento de Aire,59,93810000
+2025,ANV-FT-012,Microfiltro KD 142,Filtros y Tratamiento de Aire,37,63270000
+2025,ANV-FT-013,Filtro de carbón activado KOC 201,Filtros y Tratamiento de Aire,48,91200000
+2025,ANV-FT-014,Filtro estéril KES 91,Filtros y Tratamiento de Aire,25,49500000
+2025,ANV-FT-015,Separador ciclónico ZK 47,Filtros y Tratamiento de Aire,21,45150000
+2025,ANV-FT-016,Purificador de aire KP 200,Filtros y Tratamiento de Aire,36,88560000
+2025,ANV-GC-001,ECO-DRAIN 31,Gestión de Condensados,501,107464500
+2025,ANV-GC-002,ECO-DRAIN 32,Gestión de Condensados,88,44528000
+2025,ANV-GC-003,ECO-DRAIN 33,Gestión de Condensados,34,33660000
+2025,ANV-GC-004,ECO-DRAIN 34,Gestión de Condensados,32,40320000
+2025,ANV-GC-005,AQUAMAT CF 3,Gestión de Condensados,21,36330000
+2025,ANV-GC-006,AQUAMAT CF 9,Gestión de Condensados,23,54280000
+2025,ANV-GC-007,AQUAMAT CF 19,Gestión de Condensados,42,112140000
+2025,ANV-GC-008,AQUAMAT CF 75,Gestión de Condensados,61,204350000
+2025,ANV-CG-001,NOVA AIR MANAGER 4.0,Controladores y Gestión,192,175488000
+2025,ANV-CG-002,NOVA CONTROL 2,Controladores y Gestión,62,199640000
+2025,ANV-CG-003,NOVA CONTROL SMART,Controladores y Gestión,23,141680000
+2025,ANV-CG-004,NOVA NETWORK,Controladores y Gestión,32,290560000
+2025,ANV-CG-005,AIRNOVA B8-Gateway,Controladores y Gestión,12,136680000
+2025,ANV-EA-001,Estanque acumulador AIRNOVA A4-L11bar,Estanques de Aire,219,78621000
+2025,ANV-EA-002,Estanque acumulador AIRNOVA A6-L11bar,Estanques de Aire,201,182910000
+2025,ANV-EA-003,Estanque acumulador AIRNOVA A8-L11bar,Estanques de Aire,32,53440000
+2025,ANV-EA-004,Estanque acumulador AIRNOVA A1-L11bar,Estanques de Aire,44,106040000
+2025,ANV-EA-005,Estanque acumulador AIRNOVA A2-L16bar,Estanques de Aire,48,150240000
+2025,ANV-EA-006,Estanque acumulador AIRNOVA A3-L11bar,Estanques de Aire,8,33120000
+2025,ANV-EA-007,Estanque acumulador AIRNOVA A5-L16bar,Estanques de Aire,32,151360000
+2025,ANV-EA-008,Estanque acumulador AIRNOVA A7-L11bar,Estanques de Aire,24,125760000
+2025,ANV-EA-009,Estanque acumulador AIRNOVA A6-Linox16bar,Estanques de Aire,10,66200000
+2025,ANV-BV-001,Bomba de vacío AIRNOVA B2-40,Bombas de Vacío,24,173760000
+2025,ANV-BV-002,Bomba de vacío AIRNOVA B4-65,Bombas de Vacío,15,232200000
+2025,ANV-BV-003,Bomba de vacío AIRNOVA C2-105,Bombas de Vacío,19,467780000
+2025,ANV-BV-004,Bomba de vacío AIRNOVA C8-205,Bombas de Vacío,7,277830000
+2025,ANV-BV-005,Bomba de vacío AIRNOVA D5-575,Bombas de Vacío,5,259350000
+2025,ANV-BV-006,Bomba de vacío AIRNOVA F1-100,Bombas de Vacío,3,176850000
+2025,ANV-BO-001,Booster AIRNOVA C5-2,Boosters,22,192720000
+2025,ANV-BO-002,Booster AIRNOVA E3-351-G,Boosters,13,248170000
+2025,ANV-BO-003,Booster AIRNOVA E3-502-G,Boosters,3,94080000
+2025,ANV-BO-004,Booster AIRNOVA B6-C,Boosters,3,121590000
+2025,ANV-LU-001,NOVA FLUID S-460 5 L,Lubricantes y Fluidos,1874,88078000
+2025,ANV-LU-002,NOVA FLUID S-460 20 L,Lubricantes y Fluidos,412,51912000
+2025,ANV-LU-003,NOVA FLUID M-460 20 L,Lubricantes y Fluidos,457,99397500
+2025,ANV-LU-004,NOVA FLUID M-460 208 L,Lubricantes y Fluidos,135,47925000
+2025,ANV-LU-005,NOVA FLUID MOL 20 L,Lubricantes y Fluidos,203,95917500
+2025,ANV-LU-006,NOVA FLUID FG-460 5 L,Lubricantes y Fluidos,144,76896000
+2025,ANV-LU-007,NOVA FLUID FG-460 20 L,Lubricantes y Fluidos,76,51604000
+2025,ANV-LU-008,NOVA FLUID PLUS 20 L,Lubricantes y Fluidos,36,30816000
+2025,ANV-LU-009,Grasa NOVA 1 kg,Lubricantes y Fluidos,90,89235000
+2025,ANV-RP-001,Elemento filtrante de aire ASD/BSD,Repuestos y Kits de Servicio,3262,60347000
+2025,ANV-RP-002,Elemento filtrante de aire CSD/DSD,Repuestos y Kits de Servicio,759,37191000
+2025,ANV-RP-003,Elemento filtrante de aire SK/SM,Repuestos y Kits de Servicio,815,63570000
+2025,ANV-RP-004,Cartucho separador de aceite ASD,Repuestos y Kits de Servicio,181,21267500
+2025,ANV-RP-005,Cartucho separador de aceite CSD,Repuestos y Kits de Servicio,95,15627500
+2025,ANV-RP-006,Cartucho separador de aceite DSD,Repuestos y Kits de Servicio,198,36729000
+2025,ANV-RP-007,Filtro de aceite compresor,Repuestos y Kits de Servicio,168,39480000
+2025,ANV-RP-008,Kit de mantención 1000 h,Repuestos y Kits de Servicio,138,41745000
+2025,ANV-RP-009,Kit de mantención 3000 h,Repuestos y Kits de Servicio,108,36126000
+2025,ANV-RP-010,Kit de mantención 6000 h,Repuestos y Kits de Servicio,193,76814000
+2025,ANV-RP-011,Kit de mantención 9000 h,Repuestos y Kits de Servicio,35,15557500
+2025,ANV-RP-012,Correa de transmisión Poly-V,Repuestos y Kits de Servicio,71,35216000
+2025,ANV-RP-013,Válvula de admisión,Repuestos y Kits de Servicio,116,63278000
+2025,ANV-RP-014,Kit válvula de admisión,Repuestos y Kits de Servicio,78,41262000
+2025,ANV-RP-015,Válvula de presión mínima,Repuestos y Kits de Servicio,46,28865000
+2025,ANV-RP-016,Válvula de retención,Repuestos y Kits de Servicio,48,31992000
+2025,ANV-RP-017,Válvula termostática,Repuestos y Kits de Servicio,33,22935000
+2025,ANV-RP-018,Termostato de aceite,Repuestos y Kits de Servicio,29,21170000
+2025,ANV-RP-019,Sensor de temperatura PT100,Repuestos y Kits de Servicio,79,59210500
+2025,ANV-RP-020,Sensor de presión,Repuestos y Kits de Servicio,17,14637000
+2025,ANV-RP-021,Transductor de presión,Repuestos y Kits de Servicio,90,84420000
+2025,ANV-RP-022,Manguera flexible de aire,Repuestos y Kits de Servicio,25,23512500
+2025,ANV-RP-023,"Acople rápido 1/2""",Repuestos y Kits de Servicio,26,26780000
+2025,ANV-RP-024,"Acople rápido 3/4""",Repuestos y Kits de Servicio,18,18540000
+2025,ANV-RP-025,Regulador de presión,Repuestos y Kits de Servicio,41,47150000
+2025,ANV-RP-026,Manómetro glicerina 16 bar,Repuestos y Kits de Servicio,28,31920000
+2025,ANV-RP-027,Enfriador de aceite (radiador),Repuestos y Kits de Servicio,37,44400000
+2025,ANV-RP-028,Ventilador de refrigeración,Repuestos y Kits de Servicio,19,22990000
+2025,ANV-RP-029,Motor eléctrico repuesto,Repuestos y Kits de Servicio,45,63450000
+2025,ANV-RP-030,Contactor de potencia,Repuestos y Kits de Servicio,21,30660000
+2025,ANV-RP-031,Relé térmico,Repuestos y Kits de Servicio,17,23800000
+2025,ANV-RP-032,Módulo NOVA CONTROL repuesto,Repuestos y Kits de Servicio,34,47260000
+2025,ANV-RP-033,Rodamiento de airend,Repuestos y Kits de Servicio,15,22950000
+2025,ANV-RP-034,Retén de eje,Repuestos y Kits de Servicio,8,13040000
+2026,ANV-CT-001,Compresor de tornillo AIRNOVA E9-3,Compresores de Tornillo,63,192780000
+2026,ANV-CT-002,Compresor de tornillo AIRNOVA E9-4,Compresores de Tornillo,17,84660000
+2026,ANV-CT-003,Compresor de tornillo AIRNOVA E9-6,Compresores de Tornillo,16,128160000
+2026,ANV-CT-004,Compresor de tornillo AIRNOVA E8-8,Compresores de Tornillo,6,66960000
+2026,ANV-CT-005,Compresor de tornillo AIRNOVA E8-10,Compresores de Tornillo,6,80460000
+2026,ANV-CT-006,Compresor de tornillo AIRNOVA E8-13,Compresores de Tornillo,10,159900000
+2026,ANV-CT-007,Compresor de tornillo AIRNOVA E8-15,Compresores de Tornillo,4,74040000
+2026,ANV-CT-008,Compresor de tornillo AIRNOVA E7-22,Compresores de Tornillo,12,282840000
+2026,ANV-CT-009,Compresor de tornillo AIRNOVA E7-25,Compresores de Tornillo,7,177730000
+2026,ANV-CT-010,Compresor de tornillo AIRNOVA E7-26,Compresores de Tornillo,7,217770000
+2026,ANV-CT-011,Compresor de tornillo AIRNOVA B1-28,Compresores de Tornillo,4,138800000
+2026,ANV-CT-012,Compresor de tornillo AIRNOVA B1-34,Compresores de Tornillo,3,107880000
+2026,ANV-CT-013,Compresor de tornillo AIRNOVA B1-40,Compresores de Tornillo,3,128730000
+2026,ANV-CT-014,Compresor de tornillo AIRNOVA A9-40,Compresores de Tornillo,2,82860000
+2026,ANV-CT-015,Compresor de tornillo AIRNOVA A9-50,Compresores de Tornillo,2,99780000
+2026,ANV-CT-016,Compresor de tornillo AIRNOVA A9-60,Compresores de Tornillo,3,160380000
+2026,ANV-CT-017,Compresor de tornillo AIRNOVA B3-65,Compresores de Tornillo,1,55250000
+2026,ANV-CT-018,Compresor de tornillo AIRNOVA B3-75,Compresores de Tornillo,2,115460000
+2026,ANV-CT-019,Compresor de tornillo AIRNOVA B3-83,Compresores de Tornillo,4,261560000
+2026,ANV-CT-020,Compresor de tornillo AIRNOVA B9-85,Compresores de Tornillo,2,139380000
+2026,ANV-CT-021,Compresor de tornillo AIRNOVA B9-105,Compresores de Tornillo,1,72190000
+2026,ANV-CT-022,Compresor de tornillo AIRNOVA B9-125,Compresores de Tornillo,2,142460000
+2026,ANV-CT-023,Compresor de tornillo AIRNOVA C1-140,Compresores de Tornillo,2,146740000
+2026,ANV-CT-024,Compresor de tornillo AIRNOVA C1-165,Compresores de Tornillo,3,231930000
+2026,ANV-CT-025,Compresor de tornillo AIRNOVA C6-175,Compresores de Tornillo,2,174960000
+2026,ANV-CT-026,Compresor de tornillo AIRNOVA C6-205,Compresores de Tornillo,1,88190000
+2026,ANV-CT-027,Compresor de tornillo AIRNOVA C6-240,Compresores de Tornillo,1,90770000
+2026,ANV-CT-028,Compresor de tornillo AIRNOVA C7-305,Compresores de Tornillo,1,99890000
+2026,ANV-CT-029,Compresor de tornillo AIRNOVA D1-350,Compresores de Tornillo,1,97220000
+2026,ANV-CT-030,Compresor de tornillo AIRNOVA D1-445,Compresores de Tornillo,1,100990000
+2026,ANV-CT-031,Compresor de tornillo AIRNOVA D4-475,Compresores de Tornillo,1,117630000
+2026,ANV-CT-032,Compresor de tornillo AIRNOVA D4-575,Compresores de Tornillo,1,115110000
+2026,ANV-CT-033,Compresor de tornillo AIRNOVA D7-660,Compresores de Tornillo,1,124010000
+2026,ANV-CT-034,Compresor de tornillo AIRNOVA D7-782,Compresores de Tornillo,1,117840000
+2026,ANV-CT-035,Compresor de tornillo AIRNOVA D7-855,Compresores de Tornillo,1,123390000
+2026,ANV-CT-036,Compresor de tornillo AIRNOVA A9-50SFC,Compresores de Tornillo,1,125560000
+2026,ANV-CT-037,Compresor de tornillo AIRNOVA B3-75SFC,Compresores de Tornillo,1,142180000
+2026,ANV-CT-038,Compresor de tornillo AIRNOVA B9-105SFC,Compresores de Tornillo,1,142320000
+2026,ANV-CT-039,Compresor de tornillo AIRNOVA C6-205SFC,Compresores de Tornillo,1,151860000
+2026,ANV-CT-040,Compresor de tornillo AIRNOVA D4-575SFC,Compresores de Tornillo,1,142930000
+2026,ANV-CT-041,Compresor de tornillo AIRNOVA E8-10T,Compresores de Tornillo,1,153380000
+2026,ANV-CT-042,Compresor de tornillo AIRNOVA E7-22T,Compresores de Tornillo,1,158220000
+2026,ANV-CT-043,Compresor de tornillo AIRNOVA B1-34T,Compresores de Tornillo,1,158410000
+2026,ANV-CT-044,Compresor de tornillo AIRNOVA A9-50T,Compresores de Tornillo,1,176490000
+2026,ANV-CP-001,Compresor de pistón AIRNOVA E5-250/24W,Compresores de Pistón,57,48364500
+2026,ANV-CP-002,Compresor de pistón AIRNOVA E5-350/40W,Compresores de Pistón,33,55770000
+2026,ANV-CP-003,Compresor de pistón AIRNOVA E5-450/90D,Compresores de Pistón,85,254150000
+2026,ANV-CP-004,Compresor de pistón AIRNOVA E5-660/90D,Compresores de Pistón,26,98540000
+2026,ANV-CP-005,Compresor de pistón AIRNOVA D2-EPC340,Compresores de Pistón,15,84450000
+2026,ANV-CP-006,Compresor de pistón AIRNOVA D2-EPC440,Compresores de Pistón,3,20940000
+2026,ANV-CP-007,Compresor de pistón AIRNOVA D2-EPC550-100,Compresores de Pistón,9,65970000
+2026,ANV-CP-008,Compresor de pistón AIRNOVA D2-EPC750-350,Compresores de Pistón,6,56700000
+2026,ANV-CP-009,Compresor de pistón AIRNOVA D9-230,Compresores de Pistón,6,61500000
+2026,ANV-CP-010,Compresor de pistón AIRNOVA D9-420,Compresores de Pistón,8,90800000
+2026,ANV-CM-001,Compresor portátil AIRNOVA E2-M13,Compresores Portátiles,18,250380000
+2026,ANV-CM-002,Compresor portátil AIRNOVA E2-M17,Compresores Portátiles,7,134400000
+2026,ANV-CM-003,Compresor portátil AIRNOVA E2-M27,Compresores Portátiles,15,351150000
+2026,ANV-CM-004,Compresor portátil AIRNOVA E2-M31,Compresores Portátiles,2,61360000
+2026,ANV-CM-005,Compresor portátil AIRNOVA E2-M50,Compresores Portátiles,5,169500000
+2026,ANV-CM-006,Compresor portátil AIRNOVA E2-M57,Compresores Portátiles,3,124860000
+2026,ANV-CM-007,Compresor portátil AIRNOVA E2-M59,Compresores Portátiles,3,147090000
+2026,ANV-CM-008,Compresor portátil AIRNOVA E2-M82,Compresores Portátiles,1,55840000
+2026,ANV-CM-009,Compresor portátil AIRNOVA E2-M100,Compresores Portátiles,2,112260000
+2026,ANV-CM-010,Compresor portátil AIRNOVA E2-M114,Compresores Portátiles,2,125120000
+2026,ANV-CM-011,Compresor portátil AIRNOVA E2-M125,Compresores Portátiles,2,155640000
+2026,ANV-CM-012,Compresor portátil AIRNOVA E2-M171,Compresores Portátiles,2,157320000
+2026,ANV-CM-013,Compresor portátil AIRNOVA E2-M235,Compresores Portátiles,1,92530000
+2026,ANV-CM-014,Compresor portátil AIRNOVA E2-M255,Compresores Portátiles,1,89490000
+2026,ANV-SF-001,Secador frigorífico AIRNOVA E6-TA5,Secadores Frigoríficos,67,113230000
+2026,ANV-SF-002,Secador frigorífico AIRNOVA E6-TA8,Secadores Frigoríficos,30,92100000
+2026,ANV-SF-003,Secador frigorífico AIRNOVA E6-TA11,Secadores Frigoríficos,5,21850000
+2026,ANV-SF-004,Secador frigorífico AIRNOVA E6-TB19,Secadores Frigoríficos,17,97240000
+2026,ANV-SF-005,Secador frigorífico AIRNOVA E6-TB26,Secadores Frigoríficos,21,156450000
+2026,ANV-SF-006,Secador frigorífico AIRNOVA E6-TC36,Secadores Frigoríficos,8,74080000
+2026,ANV-SF-007,Secador frigorífico AIRNOVA E6-TC44,Secadores Frigoríficos,15,157200000
+2026,ANV-SF-008,Secador frigorífico AIRNOVA E6-TD61,Secadores Frigoríficos,5,67950000
+2026,ANV-SF-009,Secador frigorífico AIRNOVA E6-TE91,Secadores Frigoríficos,4,57560000
+2026,ANV-SF-010,Secador frigorífico AIRNOVA E6-TF174,Secadores Frigoríficos,6,92940000
+2026,ANV-SF-011,Secador frigorífico AIRNOVA E6-TF230,Secadores Frigoríficos,7,124740000
+2026,ANV-SF-012,Secador frigorífico AIRNOVA E6-TG340,Secadores Frigoríficos,7,135660000
+2026,ANV-SF-013,Secador frigorífico AIRNOVA E6-TG420,Secadores Frigoríficos,6,124440000
+2026,ANV-SF-014,Secador frigorífico AIRNOVA E6-TG520,Secadores Frigoríficos,6,138660000
+2026,ANV-SF-015,Secador frigorífico AIRNOVA E6-TG730,Secadores Frigoríficos,4,109240000
+2026,ANV-SA-001,Secador por adsorción AIRNOVA C4-12,Secadores por Adsorción,10,33700000
+2026,ANV-SA-002,Secador por adsorción AIRNOVA C4-17,Secadores por Adsorción,23,127650000
+2026,ANV-SA-003,Secador por adsorción AIRNOVA C4-25,Secadores por Adsorción,18,163440000
+2026,ANV-SA-004,Secador por adsorción AIRNOVA C4-33,Secadores por Adsorción,4,46040000
+2026,ANV-SA-005,Secador por adsorción AIRNOVA C4-46,Secadores por Adsorción,11,168850000
+2026,ANV-SA-006,Secador por adsorción AIRNOVA D8-40,Secadores por Adsorción,6,101880000
+2026,ANV-SA-007,Secador por adsorción AIRNOVA D8-70,Secadores por Adsorción,3,63450000
+2026,ANV-SA-008,Secador por adsorción AIRNOVA D8-110,Secadores por Adsorción,2,51280000
+2026,ANV-SA-009,Secador por adsorción AIRNOVA E1-240,Secadores por Adsorción,2,60620000
+2026,ANV-SA-010,Secador por adsorción AIRNOVA F2-250,Secadores por Adsorción,1,31560000
+2026,ANV-SO-001,Soplador AIRNOVA E4-11,Sopladores,7,40460000
+2026,ANV-SO-002,Soplador AIRNOVA E4-21,Sopladores,10,88500000
+2026,ANV-SO-003,Soplador AIRNOVA E4-31,Sopladores,11,150480000
+2026,ANV-SO-004,Soplador AIRNOVA E4-42,Sopladores,7,126840000
+2026,ANV-SO-005,Soplador AIRNOVA E4-51,Sopladores,7,166530000
+2026,ANV-SO-006,Soplador AIRNOVA E4-61,Sopladores,4,118360000
+2026,ANV-SO-007,Soplador AIRNOVA E4-71,Sopladores,2,74800000
+2026,ANV-SO-008,Soplador AIRNOVA B7-100,Sopladores,2,86680000
+2026,ANV-SO-009,Soplador AIRNOVA B7-200,Sopladores,2,97560000
+2026,ANV-SO-010,Soplador AIRNOVA B7-300,Sopladores,3,157050000
+2026,ANV-SO-011,Soplador AIRNOVA B5-121,Sopladores,2,115400000
+2026,ANV-SO-012,Soplador AIRNOVA C3-221,Sopladores,2,127100000
+2026,ANV-SO-013,Soplador AIRNOVA C9-410,Sopladores,1,68550000
+2026,ANV-SO-014,Soplador AIRNOVA D3-620,Sopladores,1,76690000
+2026,ANV-SO-015,Soplador AIRNOVA D3-720,Sopladores,1,88900000
+2026,ANV-SO-016,Soplador AIRNOVA D6-1600,Sopladores,1,90700000
+2026,ANV-FT-001,Filtro KE 34 KB,Filtros y Tratamiento de Aire,463,79404500
+2026,ANV-FT-002,Filtro KE 34 KC,Filtros y Tratamiento de Aire,296,87912000
+2026,ANV-FT-003,Filtro KE 68 KB,Filtros y Tratamiento de Aire,66,26466000
+2026,ANV-FT-004,Filtro KE 68 KC,Filtros y Tratamiento de Aire,55,27280000
+2026,ANV-FT-005,Filtro KE 91 KD,Filtros y Tratamiento de Aire,32,21312000
+2026,ANV-FT-006,Filtro KE 142 KE,Filtros y Tratamiento de Aire,71,54599000
+2026,ANV-FT-007,Filtro KE 201 KOR,Filtros y Tratamiento de Aire,29,26042000
+2026,ANV-FT-008,Filtro KE 251 KOX,Filtros y Tratamiento de Aire,31,34720000
+2026,ANV-FT-009,Filtro KE 351 KOC,Filtros y Tratamiento de Aire,49,59290000
+2026,ANV-FT-010,Filtro KE 451 KB,Filtros y Tratamiento de Aire,21,31290000
+2026,ANV-FT-011,Prefiltro KA 68,Filtros y Tratamiento de Aire,32,50880000
+2026,ANV-FT-012,Microfiltro KD 142,Filtros y Tratamiento de Aire,20,34200000
+2026,ANV-FT-013,Filtro de carbón activado KOC 201,Filtros y Tratamiento de Aire,26,49400000
+2026,ANV-FT-014,Filtro estéril KES 91,Filtros y Tratamiento de Aire,13,25740000
+2026,ANV-FT-015,Separador ciclónico ZK 47,Filtros y Tratamiento de Aire,12,25800000
+2026,ANV-FT-016,Purificador de aire KP 200,Filtros y Tratamiento de Aire,20,49200000
+2026,ANV-GC-001,ECO-DRAIN 31,Gestión de Condensados,270,57915000
+2026,ANV-GC-002,ECO-DRAIN 32,Gestión de Condensados,47,23782000
+2026,ANV-GC-003,ECO-DRAIN 33,Gestión de Condensados,18,17820000
+2026,ANV-GC-004,ECO-DRAIN 34,Gestión de Condensados,17,21420000
+2026,ANV-GC-005,AQUAMAT CF 3,Gestión de Condensados,11,19030000
+2026,ANV-GC-006,AQUAMAT CF 9,Gestión de Condensados,13,30680000
+2026,ANV-GC-007,AQUAMAT CF 19,Gestión de Condensados,22,58740000
+2026,ANV-GC-008,AQUAMAT CF 75,Gestión de Condensados,33,110550000
+2026,ANV-CG-001,NOVA AIR MANAGER 4.0,Controladores y Gestión,103,94142000
+2026,ANV-CG-002,NOVA CONTROL 2,Controladores y Gestión,33,106260000
+2026,ANV-CG-003,NOVA CONTROL SMART,Controladores y Gestión,12,73920000
+2026,ANV-CG-004,NOVA NETWORK,Controladores y Gestión,17,154360000
+2026,ANV-CG-005,AIRNOVA B8-Gateway,Controladores y Gestión,7,79730000
+2026,ANV-EA-001,Estanque acumulador AIRNOVA A4-L11bar,Estanques de Aire,118,42362000
+2026,ANV-EA-002,Estanque acumulador AIRNOVA A6-L11bar,Estanques de Aire,108,98280000
+2026,ANV-EA-003,Estanque acumulador AIRNOVA A8-L11bar,Estanques de Aire,17,28390000
+2026,ANV-EA-004,Estanque acumulador AIRNOVA A1-L11bar,Estanques de Aire,24,57840000
+2026,ANV-EA-005,Estanque acumulador AIRNOVA A2-L16bar,Estanques de Aire,26,81380000
+2026,ANV-EA-006,Estanque acumulador AIRNOVA A3-L11bar,Estanques de Aire,4,16560000
+2026,ANV-EA-007,Estanque acumulador AIRNOVA A5-L16bar,Estanques de Aire,17,80410000
+2026,ANV-EA-008,Estanque acumulador AIRNOVA A7-L11bar,Estanques de Aire,13,68120000
+2026,ANV-EA-009,Estanque acumulador AIRNOVA A6-Linox16bar,Estanques de Aire,5,33100000
+2026,ANV-BV-001,Bomba de vacío AIRNOVA B2-40,Bombas de Vacío,13,94120000
+2026,ANV-BV-002,Bomba de vacío AIRNOVA B4-65,Bombas de Vacío,8,123840000
+2026,ANV-BV-003,Bomba de vacío AIRNOVA C2-105,Bombas de Vacío,10,246200000
+2026,ANV-BV-004,Bomba de vacío AIRNOVA C8-205,Bombas de Vacío,4,158760000
+2026,ANV-BV-005,Bomba de vacío AIRNOVA D5-575,Bombas de Vacío,3,155610000
+2026,ANV-BV-006,Bomba de vacío AIRNOVA F1-100,Bombas de Vacío,1,58950000
+2026,ANV-BO-001,Booster AIRNOVA C5-2,Boosters,12,105120000
+2026,ANV-BO-002,Booster AIRNOVA E3-351-G,Boosters,7,133630000
+2026,ANV-BO-003,Booster AIRNOVA E3-502-G,Boosters,1,31360000
+2026,ANV-BO-004,Booster AIRNOVA B6-C,Boosters,1,40530000
+2026,ANV-LU-001,NOVA FLUID S-460 5 L,Lubricantes y Fluidos,1011,47517000
+2026,ANV-LU-002,NOVA FLUID S-460 20 L,Lubricantes y Fluidos,222,27972000
+2026,ANV-LU-003,NOVA FLUID M-460 20 L,Lubricantes y Fluidos,246,53505000
+2026,ANV-LU-004,NOVA FLUID M-460 208 L,Lubricantes y Fluidos,73,25915000
+2026,ANV-LU-005,NOVA FLUID MOL 20 L,Lubricantes y Fluidos,110,51975000
+2026,ANV-LU-006,NOVA FLUID FG-460 5 L,Lubricantes y Fluidos,78,41652000
+2026,ANV-LU-007,NOVA FLUID FG-460 20 L,Lubricantes y Fluidos,41,27839000
+2026,ANV-LU-008,NOVA FLUID PLUS 20 L,Lubricantes y Fluidos,19,16264000
+2026,ANV-LU-009,Grasa NOVA 1 kg,Lubricantes y Fluidos,49,48583500
+2026,ANV-RP-001,Elemento filtrante de aire ASD/BSD,Repuestos y Kits de Servicio,1759,32541500
+2026,ANV-RP-002,Elemento filtrante de aire CSD/DSD,Repuestos y Kits de Servicio,409,20041000
+2026,ANV-RP-003,Elemento filtrante de aire SK/SM,Repuestos y Kits de Servicio,440,34320000
+2026,ANV-RP-004,Cartucho separador de aceite ASD,Repuestos y Kits de Servicio,98,11515000
+2026,ANV-RP-005,Cartucho separador de aceite CSD,Repuestos y Kits de Servicio,51,8389500
+2026,ANV-RP-006,Cartucho separador de aceite DSD,Repuestos y Kits de Servicio,107,19848500
+2026,ANV-RP-007,Filtro de aceite compresor,Repuestos y Kits de Servicio,91,21385000
+2026,ANV-RP-008,Kit de mantención 1000 h,Repuestos y Kits de Servicio,74,22385000
+2026,ANV-RP-009,Kit de mantención 3000 h,Repuestos y Kits de Servicio,58,19401000
+2026,ANV-RP-010,Kit de mantención 6000 h,Repuestos y Kits de Servicio,104,41392000
+2026,ANV-RP-011,Kit de mantención 9000 h,Repuestos y Kits de Servicio,19,8445500
+2026,ANV-RP-012,Correa de transmisión Poly-V,Repuestos y Kits de Servicio,38,18848000
+2026,ANV-RP-013,Válvula de admisión,Repuestos y Kits de Servicio,63,34366500
+2026,ANV-RP-014,Kit válvula de admisión,Repuestos y Kits de Servicio,42,22218000
+2026,ANV-RP-015,Válvula de presión mínima,Repuestos y Kits de Servicio,25,15687500
+2026,ANV-RP-016,Válvula de retención,Repuestos y Kits de Servicio,26,17329000
+2026,ANV-RP-017,Válvula termostática,Repuestos y Kits de Servicio,18,12510000
+2026,ANV-RP-018,Termostato de aceite,Repuestos y Kits de Servicio,16,11680000
+2026,ANV-RP-019,Sensor de temperatura PT100,Repuestos y Kits de Servicio,43,32228500
+2026,ANV-RP-020,Sensor de presión,Repuestos y Kits de Servicio,9,7749000
+2026,ANV-RP-021,Transductor de presión,Repuestos y Kits de Servicio,48,45024000
+2026,ANV-RP-022,Manguera flexible de aire,Repuestos y Kits de Servicio,13,12226500
+2026,ANV-RP-023,"Acople rápido 1/2""",Repuestos y Kits de Servicio,14,14420000
+2026,ANV-RP-024,"Acople rápido 3/4""",Repuestos y Kits de Servicio,10,10300000
+2026,ANV-RP-025,Regulador de presión,Repuestos y Kits de Servicio,22,25300000
+2026,ANV-RP-026,Manómetro glicerina 16 bar,Repuestos y Kits de Servicio,15,17100000
+2026,ANV-RP-027,Enfriador de aceite (radiador),Repuestos y Kits de Servicio,20,24000000
+2026,ANV-RP-028,Ventilador de refrigeración,Repuestos y Kits de Servicio,10,12100000
+2026,ANV-RP-029,Motor eléctrico repuesto,Repuestos y Kits de Servicio,24,33840000
+2026,ANV-RP-030,Contactor de potencia,Repuestos y Kits de Servicio,11,16060000
+2026,ANV-RP-031,Relé térmico,Repuestos y Kits de Servicio,9,12600000
+2026,ANV-RP-032,Módulo NOVA CONTROL repuesto,Repuestos y Kits de Servicio,18,25020000
+2026,ANV-RP-033,Rodamiento de airend,Repuestos y Kits de Servicio,8,12240000
+2026,ANV-RP-034,Retén de eje,Repuestos y Kits de Servicio,4,6520000
