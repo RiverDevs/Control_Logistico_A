@@ -1,7 +1,7 @@
 {
   "name": "control-logistico-k-api",
   "version": "0.1.0",
-  "description": "API backend — Control Logístico K (NestJS + Supabase)",
+  "description": "API backend — Control Logístico (NestJS + Supabase)",
   "author": "",
   "private": true,
   "scripts": {

@@ -1,4 +1,4 @@
-# Control Logístico K — API (backend)
+# Control Logístico — API (backend)
 
 Backend NestJS conectado a Supabase. Capa de operación e inteligencia sobre SAP.
 

@@ -1,4 +1,4 @@
-# Control Logístico K — Guía de despliegue (GitHub → Render → Vercel)
+# Control Logístico — Guía de despliegue (GitHub → Render → Vercel)
 
 Esta guía deja el sistema **online con un dominio de prueba**. Arquitectura:
 
@@ -26,15 +26,15 @@ Ten a mano tus 3 claves de Supabase (Project Settings → API): `Project URL`, `
 ## Paso 1 · Subir a GitHub
 En una terminal, dentro de la carpeta del proyecto:
 ```bash
-cd C:\Users\riveraespinoza\Documents\Claude\Projects\Control_Logistico_K
+cd ruta\al\proyecto\Control_Logistico_A
 git init
 git add .
-git commit -m "Control Logístico K — primera versión"
+git commit -m "Control Logístico — primera versión"
 ```
 Crea un repositorio **vacío** en GitHub (botón "New repository", sin README). Copia la URL que te da y:
 ```bash
 git branch -M main
-git remote add origin https://github.com/TU-USUARIO/control-logistico-k.git
+git remote add origin https://github.com/RiverDevs/Control_Logistico_A.git
 git push -u origin main
 ```
 Refresca GitHub: debes ver las carpetas `api/`, `web/`, `db/`, `docs/`. (Sin `node_modules` ni `.env`.)

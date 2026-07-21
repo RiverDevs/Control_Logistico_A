@@ -1,4 +1,4 @@
-# Control Logístico K — Cómo proceder con los archivos
+# Control Logístico — Cómo proceder con los archivos
 
 Todos los archivos que generamos quedan **guardados en tu carpeta** (no se pierden). Esta guía dice
 qué es cada uno, dónde ponerlo en tu repo de GitHub y en qué orden usarlo.
@@ -21,7 +21,7 @@ control-logistico-k/
 │       ├── resumen_mensual.csv
 │       └── proyeccion_2026.csv
 ├── prototype/
-│   └── prototipo_control_logistico_k.html   ← demo visual (Fase 2)
+│   └── prototipo_control_logistico.html   ← demo visual (Fase 2)
 └── scripts/                     ← reproducibilidad (opcional)
     ├── generate_seed.py
     ├── aggregate.py
@@ -45,9 +45,9 @@ y para el prototipo). No necesitas cargarlos a la base; el dashboard los calcula
 
 ## 3. El Excel y el prototipo
 
-- **`Control_Logistico_K_datos.xlsx`** — para revisar/ajustar precios y ver los totales. Es de trabajo,
+- **`Control_Logistico_datos.xlsx`** — para revisar/ajustar precios y ver los totales. Es de trabajo,
   no va a la base; si cambias precios ahí, avísame y regenero el `seed.sql`.
-- **`prototipo_control_logistico_k.html`** — ábrelo con doble clic en tu navegador. No necesita servidor.
+- **`prototipo_control_logistico.html`** — ábrelo con doble clic en tu navegador. No necesita servidor.
   Es la maqueta visual de la Fase 2 (login por rol, dashboard, pistoleo, inventario, auditoría).
 
 ## 4. Qué NO está en la base todavía (por diseño)

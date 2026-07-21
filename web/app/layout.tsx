@@ -2,7 +2,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Control Logístico K',
+  title: 'Control Logístico',
   description: 'Capa de operación logística sobre SAP',
 };
 

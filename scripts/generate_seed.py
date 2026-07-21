@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Control Logístico K — Generador de seed (productos + ventas + proyección)
+Control Logístico — Generador de seed (productos + ventas + proyección)
 Reproducible (seed fija). Genera CSVs, seed.sql (catálogo) y stats de verificación.
 Todos los montos en CLP enteros (el peso chileno no usa decimales).
 """
@@ -329,7 +329,7 @@ wcsv("proyeccion_2026.csv", ["mes","tipo","monto_neto_clp"], proj_rows)
 # 7) SEED.SQL  (catálogo + referencia)  — compatible con schema.sql
 # ----------------------------------------------------------------------
 def esc(s): return str(s).replace("'","''")
-lines = ["-- Seed de catálogo y referencia — Control Logístico K",
+lines = ["-- Seed de catálogo y referencia — Control Logístico",
          "-- Ejecutar DESPUÉS de schema.sql", "begin;", ""]
 lines.append("-- Categorías")
 for c in CAT:

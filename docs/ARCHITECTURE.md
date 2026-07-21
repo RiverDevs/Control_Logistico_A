@@ -1,4 +1,4 @@
-# Control Logístico K — Blueprint de Arquitectura y Modelo de Datos
+# Control Logístico — Blueprint de Arquitectura y Modelo de Datos
 
 > Capa de inteligencia y operación sobre SAP para el área de logística.
 > **No reemplaza SAP**: lo complementa con pistoleo ágil, control por sucursal, márgenes, proyecciones y trazabilidad total.
@@ -76,7 +76,7 @@ Aunque hoy digitan/pistolean a mano, deja la puerta abierta desde el día 1:
 
 - **Entrada:** un importador que lee el export estándar de SAP (Excel/CSV) y reconcilia productos y stock contra la base. Esto elimina digitación y errores.
 - **Identidad de producto:** guarda el `codigo_sap` en la tabla `productos` para poder cruzar sin ambigüedad.
-- **Dirección del flujo:** por ahora **SAP → Control Logístico K** (solo lectura). No escribimos a SAP. Si en el futuro se quiere, se añade una capa de integración, pero no es parte del MVP.
+- **Dirección del flujo:** por ahora **SAP → Control Logístico** (solo lectura). No escribimos a SAP. Si en el futuro se quiere, se añade una capa de integración, pero no es parte del MVP.
 
 ---
 
@@ -194,7 +194,7 @@ Con el seed (≈ $30.000M CLP en 2025 y 2026 hasta julio) el dashboard podrá mo
 
 ## 9. Identidad visual (tu decisión: logo propio + paleta Airnova)
 
-- **Logo propio** (p. ej. "LogiK" / "Control Logístico K") para evitar usar la marca registrada de Airnova en el producto. Consigues presencia visual sin riesgo legal.
+- **Logo propio** (p. ej. "LogiK" / "Control Logístico") para evitar usar la marca registrada de Airnova en el producto. Consigues presencia visual sin riesgo legal.
 - **Paleta institucional:** amarillo Airnova + gris/carbón + blanco, sobre fondo limpio, tipografía sans-serif, sin distracciones. Estilo formal y preciso, pensado para operar rápido.
 - El amarillo exacto y el gris los fijamos como variables de diseño (tokens) al construir el front, para consistencia total.
 
@@ -231,7 +231,7 @@ Con el seed (≈ $30.000M CLP en 2025 y 2026 hasta julio) el dashboard podrá mo
 
 ## 12. Decisiones abiertas para tu confirmación
 
-1. **Nombre/logo del software** — ¿"LogiK", "Control Logístico K", u otro?
+1. **Nombre/logo del software** — ¿"LogiK", "Control Logístico", u otro?
 2. **Moneda de proyección** — ¿solo CLP, o mostramos también margen en % además de monto?
 3. **Multi-empresa** — ¿lo dejamos preparado desde ya, o es 100% Airnova por ahora?
 4. **Origen del seed de ventas** — reparto de los $30.000M: ¿proporcional a precio de producto, o con estacionalidad realista (peaks en ciertos meses)? Recomiendo estacional para que la proyección se vea creíble.

@@ -1,4 +1,4 @@
-# Control Logístico K — Alcance de la demo (y qué queda para Fase 2)
+# Control Logístico — Alcance de la demo (y qué queda para Fase 2)
 
 Documento para responder proactivamente en la reunión: qué **ya está**, qué está **parcial** y qué se propone para una **Fase 2** si se aprueba.
 

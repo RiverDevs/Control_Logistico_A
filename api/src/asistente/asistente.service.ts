@@ -418,7 +418,7 @@ export class AsistenteService {
   private sistema(esGerente: boolean) {
     const hoy = new Date().toISOString().slice(0, 10);
     return [
-      'Eres el asistente de Control Logístico K, un sistema de bodega y despachos.',
+      'Eres el asistente de Control Logístico, un sistema de bodega y despachos.',
       `La fecha de hoy es ${hoy}.`,
       'Respondes SIEMPRE en español, de forma breve y directa, como un colega de bodega.',
       'Usa SIEMPRE las herramientas para obtener datos reales: nunca inventes stock, códigos de RL, series ni fechas.',

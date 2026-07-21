@@ -9,7 +9,7 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Control Logístico K — Prototipo</title>
+<title>Control Logístico — Prototipo</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
 :root{
@@ -166,7 +166,7 @@ input[type=text]{border:1px solid var(--line);border-radius:8px;padding:9px 12px
 
 <!-- LOGIN -->
 <div id="login">
-  <div class="brand"><div class="logo-badge">LK</div><h1>Control Logístico K</h1></div>
+  <div class="brand"><div class="logo-badge">LA</div><h1>Control Logístico</h1></div>
   <p>Selecciona tu rol para ingresar &middot; <span class="demo">prototipo de demostración</span></p>
   <div class="roles">
     <div class="role-card" onclick="login('administrador')">
@@ -181,8 +181,8 @@ input[type=text]{border:1px solid var(--line);border-radius:8px;padding:9px 12px
 <!-- APP -->
 <div id="app" class="hidden">
   <aside class="sidebar">
-    <div class="brand"><div class="logo-badge">LK</div>
-      <div><b>Control Logístico K</b><span>Airnova · Logística</span></div></div>
+    <div class="brand"><div class="logo-badge">LA</div>
+      <div><b>Control Logístico</b><span>Airnova · Logística</span></div></div>
     <nav class="nav" id="nav"></nav>
     <div class="who"><div class="r" id="whoRole">—</div><div class="e" id="whoMail">—</div>
       <button onclick="logout()">Cerrar sesión</button></div>
@@ -566,6 +566,6 @@ function filterSel(s,sel,col){const v=s.value.toLowerCase();document.querySelect
 </html>"""
 
 html = HTML.replace("__DATA__", DATA)
-with open(os.path.join(OUT,"prototipo_control_logistico_k.html"),"w",encoding="utf-8") as f:
+with open(os.path.join(OUT,"prototipo_control_logistico.html"),"w",encoding="utf-8") as f:
     f.write(html)
 print("HTML bytes:", len(html))

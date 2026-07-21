@@ -35,8 +35,8 @@ export default function LoginPage() {
     <div className="login-wrap">
       <form className="login-card" onSubmit={submit}>
         <div className="brand">
-          <div className="logo">LK</div>
-          <h1>Control Logístico K</h1>
+          <div className="logo">LA</div>
+          <h1>Control Logístico</h1>
         </div>
         <p className="sub">Ingresa con tu cuenta · Logística</p>
         {error && <div className="err">{error}</div>}

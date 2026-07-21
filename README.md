@@ -1,4 +1,4 @@
-# Control Logístico K
+# Control Logístico
 
 Capa de inteligencia y operación logística **sobre SAP** para Airnova Chile. No reemplaza SAP:
 lo complementa con pistoleo ágil de solicitudes (RL) y productos (SKU), control de inventario por
@@ -9,7 +9,7 @@ sucursal, márgenes, proyecciones y trazabilidad total, con roles y auditoría.
 ## Estructura del repositorio
 
 ```
-Control_Logistico_K/
+Control_Logistico_A/
 ├── docs/
 │   ├── ARCHITECTURE.md        Blueprint: arquitectura, modelo de datos, roles, roadmap
 │   └── GUIA_DESPLIEGUE.md     Cómo cargar todo en Supabase, paso a paso
@@ -23,9 +23,9 @@ Control_Logistico_K/
 ├── web/                       Front Next.js (App Router, TS) — ver web/README.md
 │   └── app/                   login + /app/pistoleo, /app/solicitudes, /app/productos
 ├── prototype/
-│   └── prototipo_control_logistico_k.html   Demo visual (Fase 2) — abrir con doble clic
+│   └── prototipo_control_logistico.html   Demo visual (Fase 2) — abrir con doble clic
 ├── reports/
-│   └── Control_Logistico_K_datos.xlsx       Revisión de productos, ventas y proyección
+│   └── Control_Logistico_datos.xlsx       Revisión de productos, ventas y proyección
 ├── scripts/                   Reproducibilidad (Python): generan el seed, el Excel y el prototipo
 └── _scratch/                  Archivos temporales de sesión — puedes eliminarlo sin problema
 ```
@@ -56,4 +56,3 @@ Detalle completo en `docs/GUIA_DESPLIEGUE.md`.
 
 200 productos reales del catálogo Airnova · ventas netas 2025 ≈ $29.970 M · 2026 YTD (al 13-jul) ≈
 $16.164 M · proyección de cierre 2026 ≈ $32.100 M (+7,1%) · margen bruto ponderado ≈ 33%.
-# Control_Logistico_K

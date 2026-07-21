@@ -1,5 +1,5 @@
 -- =====================================================================
--- Control Logístico K — Esquema de base de datos (Supabase / PostgreSQL)
+-- Control Logístico — Esquema de base de datos (Supabase / PostgreSQL)
 -- Versión 0.2 — idempotente (se puede ejecutar varias veces sin error).
 -- Ejecutar en el SQL Editor de Supabase.
 -- =====================================================================

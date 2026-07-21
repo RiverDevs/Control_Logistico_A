@@ -1,4 +1,4 @@
-# Control Logístico K — Front (web)
+# Control Logístico — Front (web)
 
 Front en **Next.js** (App Router + TypeScript) que consume la API NestJS. Estilo institucional.
 

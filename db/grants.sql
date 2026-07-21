@@ -1,5 +1,5 @@
 -- =====================================================================
--- Control Logístico K — Permisos para los roles de Supabase
+-- Control Logístico — Permisos para los roles de Supabase
 -- Ejecutar en el SQL Editor DESPUÉS de schema.sql.
 -- Necesario cuando las tablas se crean por SQL directo: otorga a los
 -- roles de Supabase (service_role / authenticated / anon) el acceso a

@@ -1,4 +1,4 @@
--- Seed de catálogo y referencia — Control Logístico K
+-- Seed de catálogo y referencia — Control Logístico
 -- Ejecutar DESPUÉS de schema.sql. Es idempotente: se puede correr varias veces.
 begin;
 

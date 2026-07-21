@@ -46,8 +46,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <div className={`overlay ${menuOpen ? 'show' : ''}`} onClick={() => setMenuOpen(false)} />
       <aside className={`sidebar ${menuOpen ? 'open' : ''}`}>
         <div className="brand">
-          <div className="logo">LK</div>
-          <div><b>Control Logístico K</b><span>Operación logística</span></div>
+          <div className="logo">LA</div>
+          <div><b>Control Logístico</b><span>Operación logística</span></div>
         </div>
         <nav className="nav">
           {nav.map((n) => (
@@ -63,8 +63,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <div className="main">
         <div className="mobile-topbar">
           <button className="hamb" onClick={() => setMenuOpen(true)} aria-label="Abrir menú">☰</button>
-          <div className="logo">LK</div>
-          <b>Control Logístico K</b>
+          <div className="logo">LA</div>
+          <b>Control Logístico</b>
         </div>
         {children}
       </div>

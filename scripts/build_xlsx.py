@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Construye el workbook de revisión Control Logístico K a partir de los CSV."""
+"""Construye el workbook de revisión Control Logístico a partir de los CSV."""
 import csv, os
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -172,5 +172,5 @@ for i,r in enumerate(m25[:20],start=1):
     for c in range(1,7): ws4.cell(row=rr,column=c).border=border
 for j,w in enumerate([5,13,42,26,12,18],start=1): ws4.column_dimensions[get_column_letter(j)].width=w
 
-wb.save(os.path.join(OUT,"Control_Logistico_K_datos.xlsx"))
+wb.save(os.path.join(OUT,"Control_Logistico_datos.xlsx"))
 print("xlsx creado")

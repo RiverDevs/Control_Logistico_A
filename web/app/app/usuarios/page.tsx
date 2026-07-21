@@ -41,7 +41,7 @@ export default function UsuariosPage() {
     catch (e) { flash(e instanceof Error ? e.message : 'Error', 'err'); }
   }
   function copiar() {
-    const txt = `Control Logístico K — acceso\nUsuario: ${cred.nombre}\nEmail: ${cred.email}\nContraseña: ${cred.password}\nRol: ${rolLabel(cred.rol)}\nIngresa en la app y cambia tu contraseña.`;
+    const txt = `Control Logístico — acceso\nUsuario: ${cred.nombre}\nEmail: ${cred.email}\nContraseña: ${cred.password}\nRol: ${rolLabel(cred.rol)}\nIngresa en la app y cambia tu contraseña.`;
     navigator.clipboard?.writeText(txt); flash('Credenciales copiadas ✓');
   }
 

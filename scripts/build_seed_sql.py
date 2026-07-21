@@ -16,7 +16,7 @@ cats=[]
 for p in prod:
     if p["categoria"] not in cats: cats.append(p["categoria"])
 
-L=["-- Seed de catálogo y referencia — Control Logístico K",
+L=["-- Seed de catálogo y referencia — Control Logístico",
    "-- Ejecutar DESPUÉS de schema.sql. Es idempotente: se puede correr varias veces.",
    "begin;","","-- Categorías"]
 for c in cats:
